@@ -1,0 +1,74 @@
+<main class="profile-page">
+  <section class="profile-shell">
+    <a class="back-link" routerLink="/notes">← Back to notes</a>
+
+    <header class="profile-heading">
+      <p class="eyebrow">YOUR ACCOUNT</p>
+      <h1>Your profile</h1>
+      <p>Keep your account details up to date.</p>
+    </header>
+
+    <div *ngIf="isLoading" class="profile-card loading" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Loading your profile…</span>
+    </div>
+
+    <form *ngIf="!isLoading && profile" class="profile-card" [formGroup]="form" (ngSubmit)="saveProfile()">
+      <section class="avatar-section" aria-label="Profile photo">
+        <div class="avatar-preview">
+          <img *ngIf="imageSource() as image" [src]="image" alt="Profile photo preview" />
+          <span *ngIf="!imageSource()">{{ initials() }}</span>
+        </div>
+        <div class="avatar-copy">
+          <h2>Profile photo</h2>
+          <p>JPG, PNG, or WebP. Maximum size 2 MB.</p>
+          <label class="image-button">
+            Choose image
+            <input type="file" accept="image/jpeg,image/png,image/webp" (change)="onImageSelected($event)" />
+          </label>
+          <span *ngIf="selectedImage" class="selected-file">{{ selectedImage.name }}</span>
+        </div>
+      </section>
+
+      <div class="form-divider"></div>
+
+      <div class="profile-fields">
+        <label>
+          <span>First name</span>
+          <input type="text" formControlName="firstName" autocomplete="given-name" />
+          <small class="field-error" *ngIf="form.controls['firstName'].touched && form.controls['firstName'].invalid">Enter your first name.</small>
+        </label>
+        <label>
+          <span>Last name</span>
+          <input type="text" formControlName="lastName" autocomplete="family-name" />
+          <small class="field-error" *ngIf="form.controls['lastName'].touched && form.controls['lastName'].invalid">Enter your last name.</small>
+        </label>
+        <label>
+          <span>Username</span>
+          <input type="text" formControlName="userId" autocomplete="username" />
+          <small class="field-error" *ngIf="form.controls['userId'].touched && form.controls['userId'].invalid">Enter a username.</small>
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" [value]="profile.email" readonly />
+          <small>Email is used to sign in and cannot be changed here.</small>
+        </label>
+      </div>
+
+      <p *ngIf="errorMessage" class="form-message error-message" role="alert">{{ errorMessage }}</p>
+      <p *ngIf="successMessage" class="form-message success-message" role="status">{{ successMessage }}</p>
+
+      <footer class="profile-actions">
+        <a class="cancel-button" routerLink="/notes">Cancel</a>
+        <button class="btn-primary" type="submit" [disabled]="isSaving">
+          <span *ngIf="isSaving" class="button-spinner" aria-hidden="true"></span>
+          {{ isSaving ? 'Saving…' : 'Save profile' }}
+        </button>
+      </footer>
+    </form>
+
+    <div *ngIf="!isLoading && !profile && errorMessage" class="profile-card load-error" role="alert">
+      {{ errorMessage }}
+    </div>
+  </section>
+</main>

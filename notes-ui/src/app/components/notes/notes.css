@@ -1,0 +1,2 @@
+:host { display: block; }
+.notes-page { min-height: calc(100vh - 68px); padding-bottom: max(48px, env(safe-area-inset-bottom)); }

@@ -1,0 +1,18 @@
+:host { display: block; }
+.auth-shell { padding-block: clamp(24px, 5vh, 60px); }
+.auth-content { width: min(100%, 500px); }
+.auth-card { padding: clamp(20px, 4vw, 34px); border-radius: 22px; }
+.auth-content h1 { letter-spacing: -.035em; }
+.auth-content a { color: #287a58; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.auth-content a:hover { color: #1d6145; }
+.auth-content p { line-height: 1.5; }
+.auth-content form { gap: 17px; }
+.auth-content .btn-primary { min-height: 50px; }
+@media (max-width: 480px) {
+  .auth-shell { align-items: flex-start; padding: 22px 14px; }
+  .auth-content > div:first-child { margin-bottom: 18px; }
+  .auth-content h1 { font-size: 1.85rem; }
+  .auth-content .w-20 { width: 56px; height: 56px; border-radius: 18px; }
+  .auth-content .h-10 { width: 28px; height: 28px; }
+  .auth-content form > .grid { grid-template-columns: 1fr; gap: 14px; }
+}

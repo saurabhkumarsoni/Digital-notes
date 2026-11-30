@@ -1,0 +1,144 @@
+<main class="notes-page">
+  <div class="dashboard-shell">
+    <header class="dashboard-heading">
+      <div>
+        <p class="eyebrow">YOUR SPACE</p>
+        <h1>Your notes</h1>
+        <p class="dashboard-subtitle">A clear place for everything on your mind.</p>
+      </div>
+      <button type="button" class="add-note-button" (click)="openCreate()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span>New note</span>
+      </button>
+    </header>
+
+    <section class="toolbar" aria-label="Search and organize notes">
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <span class="sr-only">Search notes</span>
+        <input type="search" [(ngModel)]="searchTerm" (ngModelChange)="onSearch()" placeholder="Search your notes..." />
+      </label>
+      <label class="sort-control">
+        <span class="sr-only">Sort notes by</span>
+        <select [(ngModel)]="sortBy" (change)="onSortChange()">
+          <option value="createdAt">Date created</option>
+          <option value="updatedAt">Recently updated</option>
+          <option value="name">Title</option>
+        </select>
+      </label>
+    </section>
+
+    <nav class="view-tabs" aria-label="Note views">
+      <button type="button" [class.active]="activeView === 'all'" [attr.aria-pressed]="activeView === 'all'" (click)="changeView('all')">All notes <span *ngIf="activeView === 'all'">{{ totalNotes }}</span></button>
+      <button type="button" [class.active]="activeView === 'pinned'" [attr.aria-pressed]="activeView === 'pinned'" (click)="changeView('pinned')">Pinned</button>
+      <button type="button" [class.active]="activeView === 'important'" [attr.aria-pressed]="activeView === 'important'" (click)="changeView('important')">Important</button>
+      <button type="button" [class.active]="activeView === 'archived'" [attr.aria-pressed]="activeView === 'archived'" (click)="changeView('archived')">Archived</button>
+    </nav>
+
+
+    <div *ngIf="isLoading" class="loading-state" role="status"><span class="spinner"></span><span>Loading your notes…</span></div>
+
+    <section *ngIf="!isLoading && notes.length" class="notes-section" aria-labelledby="notes-heading">
+      <div class="section-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2 id="notes-heading">{{ viewTitle }}</h2></div><span class="note-count">{{ totalNotes }} {{ totalNotes === 1 ? 'note' : 'notes' }}</span></div>
+      <div class="notes-grid">
+        <article *ngFor="let note of notes; trackBy: trackByNoteId" class="note-card" [style.--note-color]="colorFor(note.color)">
+          <header class="card-topline">
+            <span class="category-pill">{{ note.category || 'Personal' }}</span>
+            <div class="card-quick-actions">
+              <button type="button" (click)="togglePin(note)" [class.selected]="note.isPinned" [attr.aria-label]="note.isPinned ? 'Unpin ' + note.name : 'Pin ' + note.name" [title]="note.isPinned ? 'Unpin note' : 'Pin note'">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5-4 1-4 4-1 5-2-2-5 5 4-7-2-2 5-1 4-4z"/></svg>
+              </button>
+              <button type="button" (click)="toggleImportant(note)" [class.selected]="note.isImportant" [attr.aria-label]="note.isImportant ? 'Remove ' + note.name + ' from important' : 'Mark ' + note.name + ' important'" [title]="note.isImportant ? 'Remove from important' : 'Mark important'">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>
+              </button>
+            </div>
+          </header>
+          <button type="button" class="note-content" (click)="openEdit(note)" [attr.aria-label]="'Open note: ' + note.name">
+            <h3>{{ note.name }}</h3>
+            <p>{{ note.content }}</p>
+          </button>
+          <footer class="card-footer">
+            <div class="card-meta">
+              <span class="priority" [class]="'priority priority-' + (note.priority || 'medium').toLowerCase()"><span></span>{{ note.priority || 'Medium' }}</span>
+              <span *ngIf="note.reminderAt" class="reminder-label">{{ note.reminderAt | date:'MMM d' }}</span>
+              <span class="card-date">{{ note.updatedAt || note.createdAt | date:'MMM d' }}</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="icon-action archive-action" (click)="toggleArchive(note)" [attr.aria-label]="note.isArchived ? 'Restore ' + note.name : 'Archive ' + note.name" [title]="note.isArchived ? 'Restore note' : 'Archive note'">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4H4zM6 9v11h12V9m-8 4h4"/></svg>
+              </button>
+              <button type="button" class="icon-action" (click)="openEdit(note)" [attr.aria-label]="'Edit ' + note.name" title="Edit note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>
+              </button>
+              <button type="button" class="icon-action delete-action" (click)="onDelete(note._id!)" [attr.aria-label]="'Delete ' + note.name" title="Delete note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg>
+              </button>
+            </div>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <section *ngIf="!isLoading && !notes.length" class="empty-state">
+      <span class="empty-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5"/></svg></span>
+      <p class="eyebrow">A FRESH PAGE</p>
+      <h2>{{ searchTerm ? 'No matching notes' : activeView === 'all' ? 'Your next idea starts here' : 'Nothing in this view yet' }}</h2>
+      <p>{{ searchTerm ? 'Try another title or phrase.' : 'Create a note and keep the good thoughts close.' }}</p>
+    </section>
+
+    <nav *ngIf="!isLoading && totalPages > 1" class="pagination" aria-label="Notes pages">
+      <button type="button" (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">← Previous</button>
+      <span>Page {{ currentPage }} of {{ totalPages }}</span>
+      <button type="button" (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">Next →</button>
+    </nav>
+  </div>
+
+  <div *ngIf="isEditorOpen" class="modal-backdrop" (click)="onBackdropClick($event)">
+    <section class="note-editor" role="dialog" aria-modal="true" aria-labelledby="editor-title" (keydown)="onEditorKeydown($event)">
+      <header class="editor-header">
+        <div><p class="eyebrow">{{ editingNoteId ? 'MAKE IT YOURS' : 'A NEW THOUGHT' }}</p><h2 id="editor-title">{{ editingNoteId ? 'Edit note' : 'Create new note' }}</h2></div>
+        <span class="editor-state">{{ editingNoteId ? 'Editing' : 'New' }}</span>
+        <button type="button" class="close-editor" aria-label="Close editor" [disabled]="isSaving" (click)="cancelEdit()">×</button>
+      </header>
+      <form [formGroup]="noteForm" (ngSubmit)="onSubmit()">
+        <label class="field-label" for="noteTitle">Title <span>*</span></label>
+        <input id="noteTitle" class="editor-input" type="text" formControlName="name" placeholder="Give this note a title" maxlength="120" />
+        <p class="field-error" *ngIf="noteForm.get('name')?.touched && noteForm.get('name')?.invalid">Enter a title with at least 3 characters.</p>
+
+        <label class="field-label content-label" for="noteContent">Content <span>*</span></label>
+        <textarea id="noteContent" class="editor-textarea" formControlName="content" placeholder="Write something worth remembering…" rows="5" maxlength="10000"></textarea>
+        <p class="field-error" *ngIf="noteForm.get('content')?.touched && noteForm.get('content')?.invalid">Add at least 10 characters of content.</p>
+
+        <div class="editor-divider"></div>
+        <div class="field-section-title">Organization</div>
+        <div class="editor-two-column">
+          <label class="field-label" for="noteCategory">Category
+            <select id="noteCategory" class="editor-input" formControlName="category"><option *ngFor="let category of categories" [value]="category">{{ category }}</option></select>
+          </label>
+          <label class="field-label" for="notePriority">Priority
+            <select id="notePriority" class="editor-input" formControlName="priority"><option value="Low">Low</option><option value="Medium">Medium</option><option value="High">High</option></select>
+          </label>
+        </div>
+
+        <fieldset class="color-picker"><legend class="field-label">Note color</legend>
+          <label *ngFor="let color of colors" class="color-option" [title]="color.name">
+            <input type="radio" formControlName="color" [value]="color.value" [attr.aria-label]="color.name" />
+            <span [style.backgroundColor]="color.value"></span>
+          </label>
+        </fieldset>
+
+        <label class="field-label reminder-field" for="noteReminder">Reminder <span class="optional">Optional</span>
+          <input id="noteReminder" class="editor-input" type="datetime-local" formControlName="reminderAt" />
+        </label>
+
+        <label class="toggle-row"><span><strong>Pin this note</strong><small>Keep it at the top of your collection</small></span><input type="checkbox" formControlName="isPinned" /><span class="toggle-track" aria-hidden="true"></span></label>
+        <label class="toggle-row"><span><strong>Mark as important</strong><small>Make it easy to find later</small></span><input type="checkbox" formControlName="isImportant" /><span class="toggle-track" aria-hidden="true"></span></label>
+
+        <footer class="editor-footer">
+          <button type="button" class="cancel-button" [disabled]="isSaving" (click)="cancelEdit()">Cancel</button>
+          <button type="submit" class="save-button" [disabled]="isSaving"><span *ngIf="isSaving" class="spinner"></span>{{ isSaving ? 'Saving…' : editingNoteId ? 'Save changes' : 'Save note' }}</button>
+        </footer>
+      </form>
+    </section>
+  </div>
+</main>
