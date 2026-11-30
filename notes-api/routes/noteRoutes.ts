@@ -8,13 +8,16 @@ import {
 } from "../controllers/noteController.js";
 import { protect } from "../middleware/auth.js";
 import { validateRequest } from "../middleware/validateRequest.js";
-import { createNoteSchema, noteIdParamsSchema, noteListQuerySchema, updateNoteSchema } from "../validators/noteSchemas.js";
+import {
+  createNoteSchema,
+  noteIdParamsSchema,
+  noteListQuerySchema,
+  updateNoteSchema,
+} from "../validators/noteSchemas.js";
 
 const router = express.Router();
 
-// Apply JWT auth to all note routes
 router.use(protect);
-// Notes are private and should not be served from a stale browser cache.
 router.use((_req, res, next) => {
   res.set("Cache-Control", "private, no-store");
   next();
@@ -22,268 +25,172 @@ router.use((_req, res, next) => {
 
 /**
  * @swagger
- * tags:
- *   name: Notes
- *   description: API for managing notes
- */
-
-/**
- * @swagger
  * /api/notes:
  *   post:
- *     summary: Create a new note
+ *     summary: Create a note
  *     tags: [Notes]
- *     security:
- *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             required:
- *               - name
- *               - content
- *             properties:
- *               name:
- *                 type: string
- *                 minLength: 3
- *                 maxLength: 120
- *               content:
- *                 type: string
- *                 minLength: 10
- *                 maxLength: 10000
- *               category:
- *                 type: string
- *                 enum: [Personal, Work, Ideas, Meetings, Other]
- *               priority:
- *                 type: string
- *                 enum: [Low, Medium, High]
- *               color:
- *                 type: string
- *                 enum: ['#fff1a8', '#d3f1df', '#d8e8ff', '#f8d9e8', '#e7dcfb', '#ffe0c2']
- *               reminderAt:
- *                 type: string
- *                 format: date-time
- *                 nullable: true
- *               isPinned:
- *                 type: boolean
- *               isImportant:
- *                 type: boolean
- *               isArchived:
- *                 type: boolean
+ *             $ref: '#/components/schemas/CreateNoteRequest'
  *     responses:
  *       201:
- *         description: Note created successfully
+ *         description: Note created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Note'
  *       400:
- *         description: Validation error
+ *         $ref: '#/components/responses/ValidationError'
  *       401:
- *         description: Unauthorized
+ *         $ref: '#/components/responses/Unauthorized'
  *       500:
- *         description: Server error
+ *         $ref: '#/components/responses/ServerError'
  */
+router.post("/", validateRequest(createNoteSchema), createNote);
+
+/**
+ * @swagger
+ * /api/notes:
+ *   get:
+ *     summary: List and filter the signed-in user's notes
+ *     tags: [Notes]
+ *     parameters:
+ *       - $ref: '#/components/parameters/Search'
+ *       - $ref: '#/components/parameters/FromDate'
+ *       - $ref: '#/components/parameters/ToDate'
+ *       - $ref: '#/components/parameters/Page'
+ *       - $ref: '#/components/parameters/Limit'
+ *       - $ref: '#/components/parameters/SortBy'
+ *       - $ref: '#/components/parameters/Order'
+ *       - $ref: '#/components/parameters/View'
+ *     responses:
+ *       200:
+ *         description: Page of notes
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/NotesPage'
+ *       400:
+ *         $ref: '#/components/responses/ValidationError'
+ *       401:
+ *         $ref: '#/components/responses/Unauthorized'
+ *       500:
+ *         $ref: '#/components/responses/ServerError'
+ */
+router.get("/", validateRequest(noteListQuerySchema, "query"), getNotes);
 
 /**
  * @swagger
  * /api/notes/search:
  *   get:
- *     summary: Search notes by name or content
+ *     summary: Search notes by title or content
  *     tags: [Notes]
- *     security:
- *       - bearerAuth: []
  *     parameters:
- *       - in: query
- *         name: query
- *         schema:
- *           type: string
- *         description: Search keyword
- *       - in: query
- *         name: page
- *         schema:
- *           type: integer
- *       - in: query
- *         name: limit
- *         schema:
- *           type: integer
- *       - in: query
- *         name: view
- *         schema:
- *           type: string
- *           enum: [all, pinned, important, archived]
+ *       - $ref: '#/components/parameters/Query'
+ *       - $ref: '#/components/parameters/Page'
+ *       - $ref: '#/components/parameters/Limit'
+ *       - $ref: '#/components/parameters/SortBy'
+ *       - $ref: '#/components/parameters/Order'
+ *       - $ref: '#/components/parameters/View'
+ *       - $ref: '#/components/parameters/FromDate'
+ *       - $ref: '#/components/parameters/ToDate'
  *     responses:
  *       200:
- *         description: List of matching notes
+ *         description: Page of matching notes
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/NotesPage'
+ *       400:
+ *         $ref: '#/components/responses/ValidationError'
  *       401:
- *         description: Unauthorized
+ *         $ref: '#/components/responses/Unauthorized'
  *       500:
- *         description: Server error
+ *         $ref: '#/components/responses/ServerError'
  */
-
-
-/**
- * @swagger
- * /api/notes:
- *   get:
- *     summary: Get all notes of the authenticated user
- *     tags: [Notes]
- *     security:
- *       - bearerAuth: []
- *     parameters:
- *       - in: query
- *         name: search
- *         schema:
- *           type: string
- *       - in: query
- *         name: fromDate
- *         schema:
- *           type: string
- *           format: date
- *       - in: query
- *         name: toDate
- *         schema:
- *           type: string
- *           format: date
- *       - in: query
- *         name: page
- *         schema:
- *           type: integer
- *       - in: query
- *         name: limit
- *         schema:
- *           type: integer
- *       - in: query
- *         name: view
- *         schema:
- *           type: string
- *           enum: [all, pinned, important, archived]
- *     responses:
- *       200:
- *         description: List of user’s notes
- *       401:
- *         description: Unauthorized
- *       500:
- *         description: Server error
- */
+router.get("/search", validateRequest(noteListQuerySchema, "query"), getNotes);
 
 /**
  * @swagger
  * /api/notes/{id}:
  *   get:
- *     summary: Get a note by ID (only if it belongs to the user)
+ *     summary: Get one of the signed-in user's notes
  *     tags: [Notes]
- *     security:
- *       - bearerAuth: []
  *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema:
- *           type: string
- *         description: Note ID
+ *       - $ref: '#/components/parameters/NoteId'
  *     responses:
  *       200:
- *         description: Note data
- *       403:
- *         description: Forbidden
- *       404:
- *         description: Note not found
+ *         description: Note details
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Note'
  *       401:
- *         description: Unauthorized
+ *         $ref: '#/components/responses/Unauthorized'
+ *       404:
+ *         $ref: '#/components/responses/NotFound'
+ *       500:
+ *         $ref: '#/components/responses/ServerError'
  */
-
+router.get("/:id", validateRequest(noteIdParamsSchema, "params"), getNoteById);
 
 /**
  * @swagger
  * /api/notes/{id}:
  *   put:
- *     summary: Update a note (only if it belongs to the user)
+ *     summary: Update one of the signed-in user's notes
  *     tags: [Notes]
- *     security:
- *       - bearerAuth: []
  *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema:
- *           type: string
- *         description: Note ID
+ *       - $ref: '#/components/parameters/NoteId'
  *     requestBody:
  *       required: true
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             properties:
- *               name:
- *                 type: string
- *                 minLength: 3
- *                 maxLength: 120
- *               content:
- *                 type: string
- *                 minLength: 10
- *                 maxLength: 10000
- *               category:
- *                 type: string
- *                 enum: [Personal, Work, Ideas, Meetings, Other]
- *               priority:
- *                 type: string
- *                 enum: [Low, Medium, High]
- *               color:
- *                 type: string
- *                 enum: ['#fff1a8', '#d3f1df', '#d8e8ff', '#f8d9e8', '#e7dcfb', '#ffe0c2']
- *               reminderAt:
- *                 type: string
- *                 format: date-time
- *                 nullable: true
- *               isPinned:
- *                 type: boolean
- *               isImportant:
- *                 type: boolean
- *               isArchived:
- *                 type: boolean
+ *             $ref: '#/components/schemas/UpdateNoteRequest'
  *     responses:
  *       200:
  *         description: Note updated
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Note'
  *       400:
- *         description: Validation error
- *       403:
- *         description: Forbidden
- *       404:
- *         description: Note not found
+ *         $ref: '#/components/responses/ValidationError'
  *       401:
- *         description: Unauthorized
+ *         $ref: '#/components/responses/Unauthorized'
+ *       404:
+ *         $ref: '#/components/responses/NotFound'
+ *       500:
+ *         $ref: '#/components/responses/ServerError'
  */
+router.put("/:id", validateRequest(noteIdParamsSchema, "params"), validateRequest(updateNoteSchema), updateNote);
 
 /**
  * @swagger
  * /api/notes/{id}:
  *   delete:
- *     summary: Delete a note (only if it belongs to the user)
+ *     summary: Delete one of the signed-in user's notes
  *     tags: [Notes]
- *     security:
- *       - bearerAuth: []
  *     parameters:
- *       - in: path
- *         name: id
- *         required: true
- *         schema:
- *           type: string
- *         description: Note ID
+ *       - $ref: '#/components/parameters/NoteId'
  *     responses:
  *       200:
  *         description: Note deleted
- *       403:
- *         description: Forbidden
- *       404:
- *         description: Note not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/MessageResponse'
  *       401:
- *         description: Unauthorized
+ *         $ref: '#/components/responses/Unauthorized'
+ *       404:
+ *         $ref: '#/components/responses/NotFound'
+ *       500:
+ *         $ref: '#/components/responses/ServerError'
  */
-router.post("/", validateRequest(createNoteSchema), createNote);
-router.get("/search", validateRequest(noteListQuerySchema, "query"), getNotes);
-router.get("/", validateRequest(noteListQuerySchema, "query"), getNotes);
-router.get("/:id", validateRequest(noteIdParamsSchema, "params"), getNoteById);
-router.put("/:id", validateRequest(noteIdParamsSchema, "params"), validateRequest(updateNoteSchema), updateNote);
 router.delete("/:id", validateRequest(noteIdParamsSchema, "params"), deleteNote);
 
 export default router;

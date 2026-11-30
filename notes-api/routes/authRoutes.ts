@@ -10,16 +10,9 @@ const router = express.Router();
 
 /**
  * @swagger
- * tags:
- *   name: Auth
- *   description: User registration and login
- */
-
-/**
- * @swagger
  * /api/users/login:
  *   post:
- *     summary: Log in a user
+ *     summary: Log in
  *     tags: [Auth]
  *     security: []
  *     requestBody:
@@ -27,24 +20,24 @@ const router = express.Router();
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             required:
- *               - email
- *               - password
- *             properties:
- *               email:
- *                 type: string
- *                 format: email
- *               password:
- *                 type: string
- *                 format: password
+ *             $ref: '#/components/schemas/LoginRequest'
  *     responses:
  *       200:
- *         description: User logged in successfully
+ *         description: Login successful
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/TokenResponse'
+ *       400:
+ *         $ref: '#/components/responses/ValidationError'
  *       401:
  *         description: Invalid credentials
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ApiError'
  *       500:
- *         description: Login failed
+ *         $ref: '#/components/responses/ServerError'
  */
 router.post("/login", validateRequest(loginSchema), login);
 
@@ -52,7 +45,7 @@ router.post("/login", validateRequest(loginSchema), login);
  * @swagger
  * /api/users/register:
  *   post:
- *     summary: Register a new user
+ *     summary: Register a user
  *     tags: [Auth]
  *     security: []
  *     requestBody:
@@ -60,45 +53,22 @@ router.post("/login", validateRequest(loginSchema), login);
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             required:
- *               - email
- *               - password
- *               - firstName
- *               - lastName
- *               - userId
- *             properties:
- *               email:
- *                 type: string
- *                 format: email
- *                 example: user@example.com
- *               password:
- *                 type: string
- *                 format: password
- *                 example: Password123
- *               firstName:
- *                 type: string
- *                 example: John
- *               lastName:
- *                 type: string
- *                 example: Doe
- *               userId:
- *                 type: string
- *                 example: johndoe01
+ *             $ref: '#/components/schemas/RegisterRequest'
  *     responses:
  *       201:
- *         description: User registered successfully
+ *         description: User registered
  *         content:
  *           application/json:
  *             schema:
- *               type: object
- *               properties:
- *                 token:
- *                   type: string
+ *               $ref: '#/components/schemas/TokenResponse'
  *       400:
- *         description: Email already exists
+ *         description: Invalid request or email already exists
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ApiError'
  *       500:
- *         description: Registration failed
+ *         $ref: '#/components/responses/ServerError'
  */
 router.post("/register", validateRequest(registerSchema), register);
 
@@ -110,7 +80,17 @@ router.post("/register", validateRequest(registerSchema), register);
  *     tags: [Auth]
  *     responses:
  *       200:
- *         description: Profile details
+ *         description: User profile
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserProfile'
+ *       401:
+ *         $ref: '#/components/responses/Unauthorized'
+ *       404:
+ *         $ref: '#/components/responses/NotFound'
+ *       500:
+ *         $ref: '#/components/responses/ServerError'
  */
 router.get("/profile", protect, getProfile);
 
@@ -118,24 +98,29 @@ router.get("/profile", protect, getProfile);
  * @swagger
  * /api/users/profile:
  *   patch:
- *     summary: Update profile details
+ *     summary: Update the signed-in user's profile
  *     tags: [Auth]
  *     requestBody:
  *       required: true
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             properties:
- *               firstName:
- *                 type: string
- *               lastName:
- *                 type: string
- *               userId:
- *                 type: string
+ *             $ref: '#/components/schemas/ProfileUpdateRequest'
  *     responses:
  *       200:
- *         description: Profile updated
+ *         description: Updated profile
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserProfile'
+ *       400:
+ *         $ref: '#/components/responses/ValidationError'
+ *       401:
+ *         $ref: '#/components/responses/Unauthorized'
+ *       404:
+ *         $ref: '#/components/responses/NotFound'
+ *       500:
+ *         $ref: '#/components/responses/ServerError'
  */
 router.patch("/profile", protect, validateRequest(updateProfileSchema), updateProfile);
 
@@ -143,7 +128,8 @@ router.patch("/profile", protect, validateRequest(updateProfileSchema), updatePr
  * @swagger
  * /api/users/profile/image:
  *   put:
- *     summary: Upload a profile image (JPG, PNG, or WebP, up to 2 MB)
+ *     summary: Upload a profile image
+ *     description: Accepts JPG, PNG, or WebP images up to 2 MB.
  *     tags: [Auth]
  *     requestBody:
  *       required: true
@@ -158,7 +144,23 @@ router.patch("/profile", protect, validateRequest(updateProfileSchema), updatePr
  *                 format: binary
  *     responses:
  *       200:
- *         description: Profile image updated
+ *         description: Updated profile
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/UserProfile'
+ *       400:
+ *         description: Missing, invalid, or oversized image
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ApiError'
+ *       401:
+ *         $ref: '#/components/responses/Unauthorized'
+ *       404:
+ *         $ref: '#/components/responses/NotFound'
+ *       500:
+ *         $ref: '#/components/responses/ServerError'
  */
 router.put("/profile/image", protect, receiveProfileImage, uploadProfileImage);
 
