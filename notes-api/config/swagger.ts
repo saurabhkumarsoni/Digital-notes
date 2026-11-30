@@ -1,7 +1,6 @@
 import swaggerJsDoc from "swagger-jsdoc";
 import swaggerUi from "swagger-ui-express";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { join } from "node:path";
 import {
   NOTE_CATEGORIES,
   NOTE_COLORS,
@@ -11,9 +10,6 @@ import {
   NOTE_TITLE_MAX_LENGTH,
   NOTE_TITLE_MIN_LENGTH,
 } from "../models/noteModel.js";
-
-const currentDirectory = dirname(fileURLToPath(import.meta.url));
-const routeExtension = import.meta.url.endsWith(".ts") ? "ts" : "js";
 
 export const swaggerSpec = swaggerJsDoc({
   definition: {
@@ -245,7 +241,8 @@ export const swaggerSpec = swaggerJsDoc({
     },
     security: [{ bearerAuth: [] }],
   },
-  apis: [join(currentDirectory, "..", "routes", `*.${routeExtension}`)],
+  failOnErrors: true,
+  apis: [join(process.cwd(), "docs", "swagger", "*.yaml")],
 });
 
 export const swaggerDocs = {
