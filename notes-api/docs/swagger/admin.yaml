@@ -1,0 +1,195 @@
+paths:
+  /api/admin/users:
+    get:
+      summary: List users
+      description: Admin only. Lists user account details without passwords or notes.
+      tags: [Admin]
+      responses:
+        '200':
+          description: User accounts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdminUser'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Admin access required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/admin/users/{id}/role:
+    patch:
+      summary: Change a user's role
+      description: Admin only. Admins cannot change their own role or demote the last admin.
+      tags: [Admin]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            pattern: '^[a-fA-F0-9]{24}$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [role]
+              properties:
+                role:
+                  type: string
+                  enum: [user, admin]
+      responses:
+        '200':
+          description: Updated user role
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminUser'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Admin access required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/admin/notes:
+    get:
+      summary: Search and list all users' notes
+      description: Admin only. Searches note text and owner details, then returns one page of results.
+      tags: [Admin]
+      parameters:
+        - in: query
+          name: search
+          schema:
+            type: string
+            maxLength: 100
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 12
+      responses:
+        '200':
+          description: Paginated notes with owner details
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [notes, total, page, totalPages]
+                properties:
+                  notes:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        name:
+                          type: string
+                        content:
+                          type: string
+                        category:
+                          type: string
+                        priority:
+                          type: string
+                        ownerId:
+                          type: string
+                        ownerName:
+                          type: string
+                        ownerEmail:
+                          type: string
+                          format: email
+                  total:
+                    type: integer
+                  page:
+                    type: integer
+                  totalPages:
+                    type: integer
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Admin access required
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+
+  /api/admin/notes/{id}:
+    patch:
+      summary: Edit any note or change its owner
+      description: Admin only. Changing userId transfers the note to another account.
+      tags: [Admin]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+            pattern: '^[a-fA-F0-9]{24}$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - $ref: '#/components/schemas/NoteFields'
+                - type: object
+                  required: [userId]
+                  properties:
+                    userId:
+                      type: string
+                      pattern: '^[a-fA-F0-9]{24}$'
+      responses:
+        '200':
+          description: Updated note
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          description: Admin access required
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+components:
+  schemas:
+    AdminUser:
+      type: object
+      required: [id, firstName, lastName, email, userId, role]
+      properties:
+        id:
+          type: string
+          description: MongoDB user ID
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+          format: email
+        userId:
+          type: string
+        role:
+          type: string
+          enum: [user, admin]

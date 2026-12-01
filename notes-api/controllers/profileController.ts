@@ -4,8 +4,8 @@ import {
   updateUserProfile,
   updateUserProfileImage,
   deleteProfileImage,
-} from "../services/profileService.js";
-import type { ProfileUpdate } from "../services/profileService.js";
+} from "@/services/profileService";
+import type { ProfileUpdate } from "@/services/profileService";
 
 export async function getProfile(req: Request, res: Response): Promise<void> {
   res.json(await getUserProfile(req.user._id));

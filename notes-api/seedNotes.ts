@@ -1,8 +1,8 @@
 import "dotenv/config";
 import mongoose from "mongoose";
-import connectDB from "./config/db.js";
-import Note from "./models/noteModel.js";
-import User from "./models/userModel.js";
+import connectDB from "@/config/db";
+import Note from "@/models/noteModel";
+import User from "@/models/userModel";
 
 const notesPerUser = 20;
 const sampleNotes = [

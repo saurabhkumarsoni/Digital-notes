@@ -5,8 +5,8 @@ import {
   getNoteById as findNote,
   listNotes as findNotes,
   updateNote as saveNoteChanges,
-} from "../services/noteService.js";
-import type { NoteListQuery } from "../validators/noteSchemas.js";
+} from "@/services/noteService";
+import type { NoteListQuery } from "@/validators/noteSchemas";
 
 export async function createNote(req: Request, res: Response): Promise<void> {
   const note = await saveNote(req.user._id, req.body);

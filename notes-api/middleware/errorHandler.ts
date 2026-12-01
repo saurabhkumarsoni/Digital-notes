@@ -1,5 +1,5 @@
 import type { ErrorRequestHandler } from "express";
-import ServiceError from "../services/serviceError.js";
+import ServiceError from "@/services/serviceError";
 
 export const errorHandler: ErrorRequestHandler = (error, _req, res, next) => {
   if (res.headersSent) {

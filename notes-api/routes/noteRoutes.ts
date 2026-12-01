@@ -5,15 +5,15 @@ import {
   getNoteById,
   updateNote,
   deleteNote,
-} from "../controllers/noteController.js";
-import { protect } from "../middleware/auth.js";
-import { validateRequest } from "../middleware/validateRequest.js";
+} from "@/controllers/noteController";
+import { protect } from "@/middleware/auth";
+import { validateRequest } from "@/middleware/validateRequest";
 import {
   createNoteSchema,
   noteIdParamsSchema,
   noteListQuerySchema,
   updateNoteSchema,
-} from "../validators/noteSchemas.js";
+} from "@/validators/noteSchemas";
 
 const router = express.Router();
 

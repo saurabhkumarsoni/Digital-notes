@@ -1,7 +1,7 @@
 import type { RequestHandler, Response } from "express";
 import jwt from "jsonwebtoken";
 import mongoose from "mongoose";
-import User from "../models/userModel.js";
+import User from "@/models/userModel";
 
 export const protect: RequestHandler = async (req, res, next) => {
   const token = req.headers.authorization?.match(/^Bearer\s+(\S+)$/i)?.[1];
@@ -29,18 +29,22 @@ export const protect: RequestHandler = async (req, res, next) => {
     return;
   }
 
-  try {
-    const user = await User.findById(payload.id);
-    if (!user) {
-      sendUnauthorized(res, "User not found. Token may be invalid or expired.");
-      return;
-    }
-
-    req.user = user;
-    next();
-  } catch (error) {
-    next(error);
+  const user = await User.findById(payload.id);
+  if (!user) {
+    sendUnauthorized(res, "User not found. Token may be invalid or expired.");
+    return;
   }
+
+  req.user = user;
+  next();
+};
+
+export const requireAdmin: RequestHandler = (req, res, next) => {
+  if (req.user.role !== "admin") {
+    res.status(403).json({ message: "Admin access required" });
+    return;
+  }
+  next();
 };
 
 function sendUnauthorized(res: Response, reason: string): void {

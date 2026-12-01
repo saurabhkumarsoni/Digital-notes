@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
-import User from "../models/userModel.js";
-import type { IUserDocument, IUser } from "../models/userModel.js";
-import ServiceError from "./serviceError.js";
+import User from "@/models/userModel";
+import type { IUserDocument, IUser } from "@/models/userModel";
+import ServiceError from "@/services/serviceError";
 
 function jwtSecret(): string {
   const secret = process.env.JWT_SECRET;
@@ -23,12 +23,12 @@ function createToken(user: IUserDocument, secret: string): string {
   );
 }
 
-export async function registerUser(details: Omit<IUser, "password"> & { password: string }): Promise<string> {
+export async function registerUser(details: Omit<IUser, "password" | "role"> & { password: string }): Promise<string> {
   const secret = jwtSecret();
   const existingEmail = await User.findOne({ email: details.email }).select("_id");
   if (existingEmail) throw new ServiceError(400, "Email already exists");
 
-  const user = await User.create(details);
+  const user = await User.create({ ...details, role: "user" });
   return createToken(user, secret);
 }
 

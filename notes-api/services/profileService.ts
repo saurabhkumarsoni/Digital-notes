@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
 import { basename, join } from "node:path";
 import { unlink } from "node:fs/promises";
-import User from "../models/userModel.js";
-import ServiceError from "./serviceError.js";
+import User from "@/models/userModel";
+import ServiceError from "@/services/serviceError";
 
 const profileImageDirectory = join(process.cwd(), "uploads", "profiles");
 
@@ -19,10 +19,11 @@ export interface UserProfile {
   lastName: string;
   userId: string;
   profileImage: string | null;
+  role: "user" | "admin";
 }
 
 export async function getUserProfile(userId: mongoose.Types.ObjectId): Promise<UserProfile> {
-  const user = await User.findById(userId).select("email firstName lastName userId profileImage");
+  const user = await User.findById(userId).select("email firstName lastName userId profileImage role");
   if (!user) throw new ServiceError(404, "User profile not found");
   return toProfile(user);
 }
@@ -70,5 +71,6 @@ function toProfile(user: InstanceType<typeof User>): UserProfile {
     lastName: user.lastName,
     userId: user.userId,
     profileImage: user.profileImage ?? null,
+    role: user.role,
   };
 }

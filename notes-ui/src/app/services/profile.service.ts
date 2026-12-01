@@ -9,6 +9,7 @@ export interface UserProfile {
   lastName: string;
   userId: string;
   profileImage: string | null;
+  role: 'user' | 'admin';
 }
 
 export type ProfileChanges = Pick<UserProfile, 'firstName' | 'lastName' | 'userId'>;

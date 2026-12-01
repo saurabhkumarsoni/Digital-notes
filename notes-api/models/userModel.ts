@@ -8,6 +8,7 @@ export interface IUser {
   lastName: string;
   userId: string;
   profileImage?: string | null;
+  role: "user" | "admin";
 }
 
 export interface IUserMethods {
@@ -26,6 +27,7 @@ const userSchema = new mongoose.Schema<IUser, UserModel, IUserMethods>({
   lastName: { type: String, required: true, trim: true },
   userId: { type: String, required: true, unique: true, trim: true },
   profileImage: { type: String, default: null },
+  role: { type: String, enum: ["user", "admin"], default: "user" },
 });
 
 userSchema.pre("save", async function () {

@@ -1,11 +1,9 @@
 import type { FilterQuery } from "mongoose";
 import mongoose from "mongoose";
-import NodeCache from "node-cache";
-import Note from "../models/noteModel.js";
-import type { INote } from "../models/noteModel.js";
-import ServiceError from "./serviceError.js";
+import Note from "@/models/noteModel";
+import type { INote } from "@/models/noteModel";
+import ServiceError from "@/services/serviceError";
 
-const cache = new NodeCache({ stdTTL: 30 });
 type EditableNote = Pick<
   INote,
   "name" | "content" | "category" | "priority" | "color" | "reminderAt" | "isPinned" | "isImportant" | "isArchived"
@@ -27,15 +25,10 @@ export interface NoteListOptions {
 
 export async function createNote(userId: mongoose.Types.ObjectId, body: NewNote) {
   const note = await Note.create({ ...body, userId });
-  clearUserNotesCache(userId);
   return note;
 }
 
 export async function listNotes(options: NoteListOptions) {
-  const cacheKey = `notes:${options.userId}:${JSON.stringify(options)}`;
-  const cached = cache.get(cacheKey);
-  if (cached) return cached;
-
   const query = buildNotesQuery(options);
   const [notes, total] = await Promise.all([
     Note.find(query)
@@ -45,14 +38,12 @@ export async function listNotes(options: NoteListOptions) {
     Note.countDocuments(query),
   ]);
 
-  const response = {
+  return {
     notes,
     total,
     page: options.page,
     totalPages: Math.ceil(total / options.limit),
   };
-  cache.set(cacheKey, response);
-  return response;
 }
 
 export async function getNoteById(noteId: string, userId: mongoose.Types.ObjectId) {
@@ -63,14 +54,12 @@ export async function updateNote(noteId: string, userId: mongoose.Types.ObjectId
   const note = await findNoteForOwner(noteId, userId);
   note.set(body);
   await note.save();
-  clearUserNotesCache(userId);
   return note;
 }
 
 export async function deleteNote(noteId: string, userId: mongoose.Types.ObjectId): Promise<void> {
   const note = await findNoteForOwner(noteId, userId);
   await note.deleteOne();
-  clearUserNotesCache(userId);
 }
 
 async function findNoteForOwner(noteId: string, userId: mongoose.Types.ObjectId) {
@@ -103,11 +92,4 @@ function buildNotesQuery(options: NoteListOptions): FilterQuery<INote> {
     };
   }
   return query;
-}
-
-function clearUserNotesCache(userId: mongoose.Types.ObjectId): void {
-  const prefix = `notes:${userId}`;
-  for (const key of cache.keys()) {
-    if (key.startsWith(prefix)) cache.del(key);
-  }
 }

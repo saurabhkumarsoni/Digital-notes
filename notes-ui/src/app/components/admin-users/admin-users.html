@@ -1,0 +1,111 @@
+<main class="admin-page">
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h1>Manage users</h1>
+      <p>Review account access and assign member or admin roles.</p>
+    </div>
+    <span class="user-count">{{ activeTab === 'users' ? users.length + ' accounts' : totalNotes + ' notes' }}</span>
+  </header>
+
+  <nav class="admin-tabs" aria-label="Admin sections">
+    <button type="button" [class.active]="activeTab === 'users'" (click)="openTab('users')">Users</button>
+    <button type="button" [class.active]="activeTab === 'notes'" (click)="openTab('notes')">All notes</button>
+  </nav>
+
+  <section *ngIf="activeTab === 'users'" class="user-list" aria-label="User accounts">
+    <p *ngIf="isLoading" class="empty-state">Loading user accounts…</p>
+    <p *ngIf="!isLoading && !users.length" class="empty-state">No user accounts found.</p>
+
+    <article *ngFor="let user of users" class="user-row">
+      <div class="user-avatar" aria-hidden="true">{{ user.firstName.charAt(0).toUpperCase() }}</div>
+      <div class="user-details">
+        <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+        <span>{{ user.email }} · {{ user.userId }}</span>
+      </div>
+      <label class="role-control">
+        <span class="sr-only">Role for {{ user.firstName }} {{ user.lastName }}</span>
+        <select [ngModel]="user.role" (ngModelChange)="changeRole(user, $event)" [disabled]="user.id === currentUserId">
+          <option value="user">Member</option>
+          <option value="admin">Admin</option>
+        </select>
+      </label>
+    </article>
+  </section>
+
+  <section *ngIf="activeTab === 'notes'" aria-label="All user notes">
+    <div class="notes-toolbar">
+      <label class="notes-search">
+        <span aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          placeholder="Search note or owner..."
+          aria-label="Search note titles, content, or owners"
+          [(ngModel)]="notesSearch"
+          (ngModelChange)="searchNotes($event)" />
+      </label>
+      <span>{{ totalNotes }} results</span>
+    </div>
+
+    <div class="user-list note-list">
+    <p *ngIf="isLoadingNotes" class="empty-state">Loading notes…</p>
+    <p *ngIf="!isLoadingNotes && !notes.length" class="empty-state">
+      {{ notesSearch ? 'No notes match your search.' : 'No notes found.' }}
+    </p>
+
+    <article *ngFor="let note of notes" class="note-row">
+      <ng-container *ngIf="editingNoteId !== note.id; else noteEditor">
+        <div class="note-copy">
+          <div class="note-heading">
+            <h2>{{ note.name }}</h2>
+            <span class="note-priority">{{ note.priority }} priority</span>
+          </div>
+          <p class="note-content">{{ note.content }}</p>
+          <p class="note-owner">{{ note.category }} · Owned by {{ note.ownerName }} ({{ note.ownerEmail }})</p>
+        </div>
+        <button class="edit-button" type="button" (click)="startEditing(note)">Edit note</button>
+      </ng-container>
+
+      <ng-template #noteEditor>
+        <div class="note-editor">
+          <label>Title<input [(ngModel)]="noteDraft.name" maxlength="120" /></label>
+          <label>Content<textarea [(ngModel)]="noteDraft.content" rows="4" maxlength="10000"></textarea></label>
+          <div class="editor-fields">
+            <label>Category
+              <select [(ngModel)]="noteDraft.category">
+                <option>Personal</option><option>Work</option><option>Ideas</option><option>Meetings</option><option>Other</option>
+              </select>
+            </label>
+            <label>Priority
+              <select [(ngModel)]="noteDraft.priority">
+                <option>Low</option><option>Medium</option><option>High</option>
+              </select>
+            </label>
+            <label>Note owner
+              <select [(ngModel)]="noteDraft.ownerId">
+                <option *ngFor="let user of users" [value]="user.id">{{ user.firstName }} {{ user.lastName }} · {{ user.email }}</option>
+              </select>
+            </label>
+          </div>
+          <div class="editor-actions">
+            <button class="cancel-button" type="button" (click)="cancelEditing()">Cancel</button>
+            <button class="edit-button" type="button" [disabled]="isSavingNote" (click)="saveNote(note)">
+              {{ isSavingNote ? 'Saving…' : 'Save changes' }}
+            </button>
+          </div>
+        </div>
+      </ng-template>
+    </article>
+    </div>
+
+    <footer *ngIf="totalNotes" class="notes-pagination" aria-label="Notes pagination">
+      <span>Page {{ notesPage }} of {{ totalNotePages }}</span>
+      <div>
+        <button type="button" [disabled]="notesPage === 1 || isLoadingNotes" (click)="changeNotesPage(notesPage - 1)">Previous</button>
+        <button type="button" [disabled]="notesPage >= totalNotePages || isLoadingNotes" (click)="changeNotesPage(notesPage + 1)">Next</button>
+      </div>
+    </footer>
+  </section>
+
+  <p class="privacy-note">Admins can view and edit notes for any account, including changing a note’s owner. Regular users remain limited to their own notes.</p>
+</main>

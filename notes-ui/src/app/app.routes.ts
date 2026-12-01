@@ -14,4 +14,9 @@ export const routes: Routes = [
     loadComponent: () => import('./components/profile/profile').then((module) => module.Profile),
     canActivate: [AuthGuard],
   },
+  {
+    path: 'admin/users',
+    loadComponent: () => import('./components/admin-users/admin-users').then((module) => module.AdminUsers),
+    canActivate: [AuthGuard],
+  },
 ];

@@ -7,14 +7,14 @@ import {
   NOTE_PRIORITIES,
   NOTE_TITLE_MAX_LENGTH,
   NOTE_TITLE_MIN_LENGTH,
-} from "../models/noteModel.js";
+} from "@/models/noteModel";
 
 const titleSchema = z.string().trim().min(NOTE_TITLE_MIN_LENGTH).max(NOTE_TITLE_MAX_LENGTH);
 const contentSchema = z.string().refine((value) =>
   value.trim().length >= NOTE_CONTENT_MIN_LENGTH && value.length <= NOTE_CONTENT_MAX_LENGTH,
 );
 
-const noteFieldsSchema = z.object({
+export const noteFieldsSchema = z.object({
   name: titleSchema.optional(),
   content: contentSchema.optional(),
   category: z.enum(NOTE_CATEGORIES).optional(),

@@ -18,6 +18,7 @@ export class Navbar implements OnInit {
   userName: string | null = null;
   userEmail: string | null = null;
   profileImage: string | null = null;
+  isAdmin = false;
   isProfileMenuOpen = false;
 
   constructor(
@@ -43,6 +44,7 @@ export class Navbar implements OnInit {
             this.userName = `${profile.firstName} ${profile.lastName}`;
             this.userEmail = profile.email;
             this.profileImage = this.profileService.imageUrl(profile.profileImage);
+            this.isAdmin = profile.role === 'admin';
           }
         });
         this.profileService.getProfile().subscribe({ error: () => undefined });

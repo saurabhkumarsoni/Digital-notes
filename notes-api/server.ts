@@ -1,6 +1,6 @@
 import "dotenv/config";
-import app from "./app.js";
-import connectDB from "./config/db.js";
+import app from "@/app";
+import connectDB from "@/config/db";
 
 const port = Number(process.env.PORT ?? 5000);
 

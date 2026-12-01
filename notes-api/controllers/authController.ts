@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { loginUser, registerUser } from "../services/authService.js";
+import { loginUser, registerUser } from "@/services/authService";
 
 export async function register(req: Request, res: Response): Promise<void> {
   const token = await registerUser(req.body);

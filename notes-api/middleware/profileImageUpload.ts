@@ -1,4 +1,4 @@
-import { mkdir } from "node:fs/promises";
+import { mkdirSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import type { RequestHandler } from "express";
@@ -11,7 +11,7 @@ const allowedTypes: Record<string, string> = {
   "image/webp": ".webp",
 };
 
-await mkdir(uploadDirectory, { recursive: true });
+mkdirSync(uploadDirectory, { recursive: true });
 
 const upload = multer({
   storage: multer.diskStorage({

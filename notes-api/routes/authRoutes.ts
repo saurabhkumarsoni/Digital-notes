@@ -1,10 +1,10 @@
 import express from "express";
-import { register, login } from "../controllers/authController.js";
-import { getProfile, updateProfile, uploadProfileImage } from "../controllers/profileController.js";
-import { protect } from "../middleware/auth.js";
-import { uploadProfileImage as receiveProfileImage } from "../middleware/profileImageUpload.js";
-import { validateRequest } from "../middleware/validateRequest.js";
-import { loginSchema, registerSchema, updateProfileSchema } from "../validators/authSchemas.js";
+import { register, login } from "@/controllers/authController";
+import { getProfile, updateProfile, uploadProfileImage } from "@/controllers/profileController";
+import { protect } from "@/middleware/auth";
+import { uploadProfileImage as receiveProfileImage } from "@/middleware/profileImageUpload";
+import { validateRequest } from "@/middleware/validateRequest";
+import { loginSchema, registerSchema, updateProfileSchema } from "@/validators/authSchemas";
 
 const router = express.Router();
 

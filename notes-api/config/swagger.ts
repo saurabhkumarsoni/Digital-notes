@@ -9,7 +9,7 @@ import {
   NOTE_PRIORITIES,
   NOTE_TITLE_MAX_LENGTH,
   NOTE_TITLE_MIN_LENGTH,
-} from "../models/noteModel.js";
+} from "@/models/noteModel";
 
 export const swaggerSpec = swaggerJsDoc({
   definition: {
@@ -22,6 +22,7 @@ export const swaggerSpec = swaggerJsDoc({
     servers: [{ url: process.env.API_URL ?? `http://localhost:${process.env.PORT ?? 5000}` }],
     tags: [
       { name: "Auth", description: "Registration, login, and profile management" },
+      { name: "Admin", description: "Admin-only user management" },
       { name: "Notes", description: "Create, search, and manage notes" },
     ],
     components: {
@@ -74,7 +75,7 @@ export const swaggerSpec = swaggerJsDoc({
         },
         UserProfile: {
           type: "object",
-          required: ["id", "email", "firstName", "lastName", "userId", "profileImage"],
+          required: ["id", "email", "firstName", "lastName", "userId", "profileImage", "role"],
           properties: {
             id: { type: "string" },
             email: { type: "string", format: "email" },
@@ -82,6 +83,7 @@ export const swaggerSpec = swaggerJsDoc({
             lastName: { type: "string" },
             userId: { type: "string" },
             profileImage: { type: "string", nullable: true },
+            role: { type: "string", enum: ["user", "admin"] },
           },
         },
         ProfileUpdateRequest: {
