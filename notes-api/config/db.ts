@@ -1,9 +1,21 @@
 import mongoose from "mongoose";
+import logger from "@/utils/logger";
+import { env } from "@/config/env";
 
 export default async function connectDB(): Promise<void> {
-  const mongoUri = process.env.MONGO_URI;
-  if (!mongoUri) throw new Error("MONGO_URI is not configured");
+  try {
+    await mongoose.connect(env.MONGO_URI);
+    logger.info("MongoDB connected successfully");
 
-  await mongoose.connect(mongoUri);
-  console.log("MongoDB connected");
+    mongoose.connection.on("error", (error) => {
+      logger.error("MongoDB connection error", { error });
+    });
+
+    mongoose.connection.on("disconnected", () => {
+      logger.warn("MongoDB disconnected");
+    });
+  } catch (error) {
+    logger.error("Failed to connect to MongoDB", { error });
+    throw error;
+  }
 }

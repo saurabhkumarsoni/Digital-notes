@@ -1,0 +1,78 @@
+<div class="folder-sidebar">
+  <div class="folder-header">
+    <h3>Folders</h3>
+    <button type="button" class="btn-add-folder" (click)="openCreateForm(null)" *ngIf="!showCreateForm">
+      <span>+</span>
+    </button>
+  </div>
+
+  <div class="create-folder-form" *ngIf="showCreateForm">
+    <input
+      type="text"
+      [(ngModel)]="newFolderName"
+      placeholder="Folder name"
+      class="folder-input"
+      maxlength="50"
+      (keyup.enter)="createFolder()"
+      (keyup.escape)="cancelCreate()"
+    />
+    <div class="form-actions">
+      <button type="button" class="btn-create" (click)="createFolder()" [disabled]="!newFolderName.trim()">
+        Create
+      </button>
+      <button type="button" class="btn-cancel" (click)="cancelCreate()">Cancel</button>
+    </div>
+  </div>
+
+  <div class="folder-list" *ngIf="!isLoading">
+    <div
+      class="folder-item"
+      [class.selected]="selectedFolderId === null"
+      (click)="selectFolder(null)"
+    >
+      <span class="folder-icon">📁</span>
+      <span class="folder-name">All Notes</span>
+    </div>
+
+    <ng-container *ngTemplateOutlet="folderTree; context: { $implicit: folders, level: 0 }"></ng-container>
+  </div>
+
+  <div class="loading" *ngIf="isLoading">Loading folders...</div>
+
+  <div class="empty-state" *ngIf="!isLoading && folders.length === 0 && !showCreateForm">
+    <p>No folders yet. Create your first folder to organize notes.</p>
+  </div>
+</div>
+
+<ng-template #folderTree let-folders let-level="level">
+  <div *ngFor="let folder of folders">
+    <div
+      class="folder-item"
+      [class.selected]="selectedFolderId === folder._id"
+      [style.padding-left.rem]="level * 1.2 + 1"
+      (click)="selectFolder(folder._id!)"
+    >
+      <button
+        *ngIf="hasChildren(folder)"
+        type="button"
+        class="btn-expand"
+        (click)="toggleExpanded(folder._id!); $event.stopPropagation()"
+      >
+        {{ isExpanded(folder._id!) ? '▼' : '▶' }}
+      </button>
+      <span class="folder-icon" *ngIf="!hasChildren(folder)">📁</span>
+      <span class="folder-name">{{ folder.name }}</span>
+      <button
+        type="button"
+        class="btn-delete-folder"
+        (click)="deleteFolder(folder, $event)"
+        title="Delete folder"
+      >
+        ×
+      </button>
+    </div>
+    <div *ngIf="isExpanded(folder._id!) && hasChildren(folder)">
+      <ng-container *ngTemplateOutlet="folderTree; context: { $implicit: folder.children, level: level + 1 }"></ng-container>
+    </div>
+  </div>
+</ng-template>

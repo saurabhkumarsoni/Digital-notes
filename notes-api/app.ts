@@ -1,33 +1,85 @@
 import "dotenv/config";
 import cors from "cors";
 import express from "express";
-import morgan from "morgan";
+import compression from "compression";
 import { join } from "node:path";
+import { env } from "@/config/env";
 import { swaggerDocs } from "@/config/swagger";
+import { setupSecurityMiddleware } from "@/middleware/security";
+import { requestLogger } from "@/middleware/requestLogger";
 import { errorHandler } from "@/middleware/errorHandler";
 import notFound from "@/middleware/notFound";
 import authRoutes from "@/routes/authRoutes";
 import adminRoutes from "@/routes/adminRoutes";
 import noteRoutes from "@/routes/noteRoutes";
+import tagRoutes from "@/routes/tagRoutes";
+import folderRoutes from "@/routes/folderRoutes";
+import versionRoutes from "@/routes/versionRoutes";
+import attachmentRoutes from "@/routes/attachmentRoutes";
+import healthRoutes from "@/routes/healthRoutes";
+import logger from "@/utils/logger";
 
 const app = express();
-const allowedOrigins = (process.env.CLIENT_ORIGIN ?? "http://localhost:4200")
-  .split(",")
+
+// Parse allowed origins
+const allowedOrigins = env.CLIENT_ORIGIN.split(",")
   .map((origin) => origin.trim())
   .filter(Boolean);
 
-app.use(cors({ origin: allowedOrigins, credentials: true }));
-app.use(morgan("dev"));
-app.use(express.json());
+// CORS configuration (MUST be before Helmet to handle preflight OPTIONS)
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    exposedHeaders: ["Authorization"],
+    preflightContinue: false,
+    optionsSuccessStatus: 204,
+  })
+);
 
+// Security middleware (helmet, rate limiting, sanitization)
+setupSecurityMiddleware(app);
+
+// Compression middleware
+app.use(compression());
+
+// Body parsing
+app.use(express.json({ limit: "10mb" }));
+app.use(express.urlencoded({ extended: true, limit: "10mb" }));
+
+// Request logging
+if (env.NODE_ENV !== "test") {
+  app.use(requestLogger);
+}
+
+// Health checks (no auth required)
+app.use("/", healthRoutes);
+
+// API documentation
 app.use("/api-docs", swaggerDocs.serve, swaggerDocs.setup);
+
+// Static files
 app.use("/uploads/profiles", express.static(join(process.cwd(), "uploads", "profiles")));
 
+// API routes
 app.use("/api/users", authRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/notes", noteRoutes);
+app.use("/api/notes", versionRoutes); // Version routes under /api/notes/:noteId/versions
+app.use("/api/notes", attachmentRoutes); // Attachment routes under /api/notes/:noteId/attachments
+app.use("/api", attachmentRoutes); // Global attachment routes /api/attachments/:id
+app.use("/api/tags", tagRoutes);
+app.use("/api/folders", folderRoutes);
 
+// Error handling
 app.use(notFound);
 app.use(errorHandler);
+
+// Log unhandled promise rejections
+process.on("unhandledRejection", (reason: unknown) => {
+  logger.error("Unhandled Promise Rejection", { reason });
+});
 
 export default app;

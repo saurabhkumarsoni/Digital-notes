@@ -1,0 +1,47 @@
+<div class="version-backdrop" (click)="onBackdropClick($event)">
+  <div class="version-modal">
+    <div class="version-header">
+      <h2>Version History</h2>
+      <button type="button" class="btn-close" (click)="close.emit()">×</button>
+    </div>
+
+    <div class="version-content">
+      <div class="version-list" *ngIf="!isLoading">
+        <div
+          *ngFor="let version of versions"
+          class="version-item"
+          [class.selected]="selectedVersion?._id === version._id"
+          (click)="viewVersion(version)"
+        >
+          <div class="version-number">Version {{ version.versionNumber }}</div>
+          <div class="version-date">{{ formatDate(version.createdAt) }}</div>
+          <div class="version-actions">
+            <button type="button" class="btn-restore" (click)="restoreVersion(version); $event.stopPropagation()">
+              Restore
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="loading" *ngIf="isLoading">Loading versions...</div>
+
+      <div class="empty-state" *ngIf="!isLoading && versions.length === 0">
+        <p>No version history available for this note.</p>
+      </div>
+
+      <div class="version-preview" *ngIf="selectedVersion">
+        <div class="preview-header">
+          <h3>Version {{ selectedVersion.versionNumber }}</h3>
+          <button type="button" class="btn-close-preview" (click)="closePreview()">×</button>
+        </div>
+        <div class="preview-title">{{ selectedVersion.name }}</div>
+        <div class="preview-content">{{ selectedVersion.content }}</div>
+        <div class="preview-actions">
+          <button type="button" class="btn-restore-main" (click)="restoreVersion(selectedVersion)">
+            Restore this version
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

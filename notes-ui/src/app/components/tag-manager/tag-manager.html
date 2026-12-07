@@ -1,0 +1,63 @@
+<div class="tag-manager">
+  <div class="tag-header">
+    <h3>Tags</h3>
+    <button type="button" class="btn-add-tag" (click)="openCreateForm()" *ngIf="!showCreateForm">
+      <span>+</span> New Tag
+    </button>
+  </div>
+
+  <div class="create-tag-form" *ngIf="showCreateForm">
+    <input
+      type="text"
+      [(ngModel)]="newTagName"
+      placeholder="Tag name"
+      class="tag-input"
+      maxlength="30"
+      (keyup.enter)="createTag()"
+      (keyup.escape)="cancelCreate()"
+    />
+    <div class="color-picker">
+      <label *ngFor="let color of TAG_COLORS" class="color-option">
+        <input
+          type="radio"
+          name="tagColor"
+          [value]="color.value"
+          [(ngModel)]="newTagColor"
+        />
+        <span class="color-swatch" [style.background-color]="color.value" [title]="color.name"></span>
+      </label>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn-create" (click)="createTag()" [disabled]="!newTagName.trim()">
+        Create
+      </button>
+      <button type="button" class="btn-cancel" (click)="cancelCreate()">Cancel</button>
+    </div>
+  </div>
+
+  <div class="tags-list" *ngIf="!isLoading">
+    <div
+      *ngFor="let tag of tags"
+      class="tag-item"
+      [class.selected]="isTagSelected(tag._id!)"
+      (click)="toggleTag(tag._id!)"
+    >
+      <span class="tag-color" [style.background-color]="tag.color"></span>
+      <span class="tag-name">{{ tag.name }}</span>
+      <button
+        type="button"
+        class="btn-delete-tag"
+        (click)="deleteTag(tag, $event)"
+        title="Delete tag"
+      >
+        ×
+      </button>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="isLoading">Loading tags...</div>
+
+  <div class="empty-state" *ngIf="!isLoading && tags.length === 0 && !showCreateForm">
+    <p>No tags yet. Create your first tag to organize notes.</p>
+  </div>
+</div>

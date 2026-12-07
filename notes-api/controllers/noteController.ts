@@ -5,6 +5,8 @@ import {
   getNoteById as findNote,
   listNotes as findNotes,
   updateNote as saveNoteChanges,
+  autoSaveNote,
+  publishDraft,
 } from "@/services/noteService";
 import type { NoteListQuery } from "@/validators/noteSchemas";
 
@@ -42,4 +44,15 @@ export async function updateNote(req: Request, res: Response): Promise<void> {
 export async function deleteNote(req: Request, res: Response): Promise<void> {
   await removeNote(String(req.params.id), req.user._id);
   res.json({ message: "Note deleted successfully" });
+}
+
+export async function autoSave(req: Request, res: Response): Promise<void> {
+  const noteId = req.body.noteId || null;
+  const note = await autoSaveNote(req.user._id, noteId, req.body);
+  res.json(note);
+}
+
+export async function publish(req: Request, res: Response): Promise<void> {
+  const note = await publishDraft(String(req.params.id), req.user._id);
+  res.json(note);
 }

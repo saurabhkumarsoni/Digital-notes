@@ -1,16 +1,41 @@
 <main class="notes-page">
-  <div class="dashboard-shell">
+  <aside class="folder-sidebar-wrapper" *ngIf="showFolderSidebar">
+    <app-folder-sidebar
+      [(selectedFolderId)]="selectedFolderId"
+      (selectedFolderIdChange)="onFolderSelectionChange($event)"
+      (foldersUpdated)="onFoldersUpdated()"
+    ></app-folder-sidebar>
+  </aside>
+
+  <div class="dashboard-shell" [class.with-sidebar]="showFolderSidebar">
     <header class="dashboard-heading">
       <div>
         <p class="eyebrow">YOUR SPACE</p>
         <h1>Your notes</h1>
         <p class="dashboard-subtitle">A clear place for everything on your mind.</p>
       </div>
-      <button type="button" class="add-note-button" (click)="openCreate()">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-        <span>New note</span>
-      </button>
+      <div class="header-actions">
+        <button type="button" class="toggle-sidebar-button" (click)="toggleFolderSidebar()" title="Toggle folder sidebar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <button type="button" class="toggle-tags-button" (click)="toggleTagManager()" title="Manage tags">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H2v7l9 9 7-7-9-9zM6 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+          <span>Tags</span>
+        </button>
+        <button type="button" class="add-note-button" (click)="openCreate()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New note</span>
+        </button>
+      </div>
     </header>
+
+    <div class="tag-manager-wrapper" *ngIf="showTagManager">
+      <app-tag-manager
+        [(selectedTags)]="selectedTags"
+        (selectedTagsChange)="onTagSelectionChange($event)"
+        (tagsUpdated)="onTagsUpdated()"
+      ></app-tag-manager>
+    </div>
 
     <section class="toolbar" aria-label="Search and organize notes">
       <label class="search-box">
@@ -27,6 +52,11 @@
         </select>
       </label>
     </section>
+
+    <div class="active-filters" *ngIf="getFilterSummary()">
+      <span class="filter-summary">{{ getFilterSummary() }}</span>
+      <button type="button" class="clear-filters-button" (click)="clearFilters()">Clear filters</button>
+    </div>
 
     <nav class="view-tabs" aria-label="Note views">
       <button type="button" [class.active]="activeView === 'all'" [attr.aria-pressed]="activeView === 'all'" (click)="changeView('all')">All notes <span *ngIf="activeView === 'all'">{{ totalNotes }}</span></button>
@@ -96,17 +126,36 @@
   <div *ngIf="isEditorOpen" class="modal-backdrop" (click)="onBackdropClick($event)">
     <section class="note-editor" role="dialog" aria-modal="true" aria-labelledby="editor-title" (keydown)="onEditorKeydown($event)">
       <header class="editor-header">
-        <div><p class="eyebrow">{{ editingNoteId ? 'MAKE IT YOURS' : 'A NEW THOUGHT' }}</p><h2 id="editor-title">{{ editingNoteId ? 'Edit note' : 'Create new note' }}</h2></div>
-        <span class="editor-state">{{ editingNoteId ? 'Editing' : 'New' }}</span>
-        <button type="button" class="close-editor" aria-label="Close editor" [disabled]="isSaving" (click)="cancelEdit()">×</button>
+        <div>
+          <p class="eyebrow">{{ editingNoteId ? 'MAKE IT YOURS' : 'A NEW THOUGHT' }}</p>
+          <h2 id="editor-title">{{ editingNoteId ? 'Edit note' : 'Create new note' }}</h2>
+        </div>
+        <div class="editor-header-actions">
+          <span class="auto-save-status" *ngIf="autoSaveStatus">{{ autoSaveStatus }}</span>
+          <button
+            type="button"
+            class="version-history-button"
+            *ngIf="editingNoteId"
+            (click)="openVersionHistory()"
+            title="Version history"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-9 9zm9-5v5l4 2"/></svg>
+          </button>
+          <span class="editor-state">{{ editingNoteId ? 'Editing' : 'New' }}</span>
+          <button type="button" class="close-editor" aria-label="Close editor" [disabled]="isSaving" (click)="cancelEdit()">×</button>
+        </div>
       </header>
       <form [formGroup]="noteForm" (ngSubmit)="onSubmit()">
         <label class="field-label" for="noteTitle">Title <span>*</span></label>
         <input id="noteTitle" class="editor-input" type="text" formControlName="name" placeholder="Give this note a title" maxlength="120" />
         <p class="field-error" *ngIf="noteForm.get('name')?.touched && noteForm.get('name')?.invalid">Enter a title with at least 3 characters.</p>
 
-        <label class="field-label content-label" for="noteContent">Content <span>*</span></label>
-        <textarea id="noteContent" class="editor-textarea" formControlName="content" placeholder="Write something worth remembering…" rows="5" maxlength="10000"></textarea>
+        <label class="field-label content-label">Content <span>*</span></label>
+        <app-rich-editor
+          formControlName="content"
+          [contentType]="noteForm.get('contentType')?.value"
+          (contentTypeChange)="onContentTypeChange($event)"
+        ></app-rich-editor>
         <p class="field-error" *ngIf="noteForm.get('content')?.touched && noteForm.get('content')?.invalid">Add at least 10 characters of content.</p>
 
         <div class="editor-divider"></div>
@@ -131,8 +180,17 @@
           <input id="noteReminder" class="editor-input" type="datetime-local" formControlName="reminderAt" />
         </label>
 
+        <div class="editor-divider"></div>
+        <div class="field-section-title">Tags</div>
+        <app-tag-manager
+          [(selectedTags)]="noteForm.get('tags')!.value"
+          (selectedTagsChange)="noteForm.patchValue({ tags: $event })"
+        ></app-tag-manager>
+
         <label class="toggle-row"><span><strong>Pin this note</strong><small>Keep it at the top of your collection</small></span><input type="checkbox" formControlName="isPinned" /><span class="toggle-track" aria-hidden="true"></span></label>
         <label class="toggle-row"><span><strong>Mark as important</strong><small>Make it easy to find later</small></span><input type="checkbox" formControlName="isImportant" /><span class="toggle-track" aria-hidden="true"></span></label>
+
+        <app-attachment-list *ngIf="editingNoteId" [noteId]="editingNoteId"></app-attachment-list>
 
         <footer class="editor-footer">
           <button type="button" class="cancel-button" [disabled]="isSaving" (click)="cancelEdit()">Cancel</button>
@@ -141,4 +199,11 @@
       </form>
     </section>
   </div>
+
+  <app-version-history
+    *ngIf="showVersionHistory"
+    [noteId]="editingNoteId"
+    (versionRestored)="onVersionRestored()"
+    (close)="closeVersionHistory()"
+  ></app-version-history>
 </main>

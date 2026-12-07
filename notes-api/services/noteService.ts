@@ -3,10 +3,13 @@ import mongoose from "mongoose";
 import Note from "@/models/noteModel";
 import type { INote } from "@/models/noteModel";
 import ServiceError from "@/services/serviceError";
+import { processContent } from "@/utils/contentSanitizer";
+import { createVersion } from "@/services/versionService";
+import { deleteNoteAttachments } from "@/services/attachmentService";
 
 type EditableNote = Pick<
   INote,
-  "name" | "content" | "category" | "priority" | "color" | "reminderAt" | "isPinned" | "isImportant" | "isArchived"
+  "name" | "content" | "contentType" | "category" | "priority" | "color" | "reminderAt" | "isPinned" | "isImportant" | "isArchived"
 >;
 type NewNote = Pick<INote, "name" | "content"> & Partial<EditableNote>;
 export type NotesView = "all" | "pinned" | "important" | "archived";
@@ -21,10 +24,20 @@ export interface NoteListOptions {
   sortOrder: 1 | -1;
   fromDate?: string;
   toDate?: string;
+  tags?: string[];
+  folderId?: string | null;
 }
 
 export async function createNote(userId: mongoose.Types.ObjectId, body: NewNote) {
-  const note = await Note.create({ ...body, userId });
+  const contentType = body.contentType || "plain";
+  const processedContent = processContent(body.content, contentType);
+
+  const note = await Note.create({
+    ...body,
+    content: processedContent,
+    contentType,
+    userId
+  });
   return note;
 }
 
@@ -52,6 +65,19 @@ export async function getNoteById(noteId: string, userId: mongoose.Types.ObjectI
 
 export async function updateNote(noteId: string, userId: mongoose.Types.ObjectId, body: Partial<EditableNote>) {
   const note = await findNoteForOwner(noteId, userId);
+
+  // Create a version before updating (only for significant changes, not drafts)
+  const shouldCreateVersion = !note.isDraft && (body.content !== undefined || body.name !== undefined);
+  if (shouldCreateVersion) {
+    await createVersion(note._id, userId);
+  }
+
+  // Process content if it's being updated
+  if (body.content !== undefined) {
+    const contentType = body.contentType || note.contentType;
+    body.content = processContent(body.content, contentType);
+  }
+
   note.set(body);
   await note.save();
   return note;
@@ -59,7 +85,71 @@ export async function updateNote(noteId: string, userId: mongoose.Types.ObjectId
 
 export async function deleteNote(noteId: string, userId: mongoose.Types.ObjectId): Promise<void> {
   const note = await findNoteForOwner(noteId, userId);
+
+  // Delete all attachments associated with this note
+  await deleteNoteAttachments(note._id);
+
   await note.deleteOne();
+}
+
+/**
+ * Auto-save a note (create or update with relaxed validation)
+ * This endpoint allows saving incomplete notes (drafts)
+ */
+export async function autoSaveNote(
+  userId: mongoose.Types.ObjectId,
+  noteId: string | null,
+  body: Partial<NewNote>
+): Promise<INote> {
+  const contentType = body.contentType || "plain";
+
+  if (noteId) {
+    // Update existing note
+    const note = await findNoteForOwner(noteId, userId);
+
+    if (body.content !== undefined) {
+      body.content = processContent(body.content, contentType);
+    }
+
+    note.set({
+      ...body,
+      isDraft: true,
+      lastAutoSavedAt: new Date(),
+    });
+
+    await note.save({ validateBeforeSave: false }); // Skip validation for drafts
+    return note;
+  } else {
+    // Create new draft note with minimal requirements
+    const processedContent = body.content ? processContent(body.content, contentType) : "Draft content pending...";
+
+    const note = await Note.create({
+      name: body.name || "Untitled Draft",
+      content: processedContent,
+      contentType,
+      userId,
+      isDraft: true,
+      lastAutoSavedAt: new Date(),
+      ...body,
+    });
+
+    return note;
+  }
+}
+
+/**
+ * Publish a draft note (mark as non-draft and validate)
+ */
+export async function publishDraft(noteId: string, userId: mongoose.Types.ObjectId): Promise<INote> {
+  const note = await findNoteForOwner(noteId, userId);
+
+  if (!note.isDraft) {
+    throw new ServiceError(400, "Note is not a draft", { error: "Note is already published" });
+  }
+
+  note.isDraft = false;
+  await note.save(); // This will run full validation
+  return note;
 }
 
 async function findNoteForOwner(noteId: string, userId: mongoose.Types.ObjectId) {
@@ -91,5 +181,14 @@ function buildNotesQuery(options: NoteListOptions): FilterQuery<INote> {
       ...(options.toDate ? { $lte: new Date(options.toDate) } : {}),
     };
   }
+
+  if (options.tags && options.tags.length > 0) {
+    query.tags = { $in: options.tags.map((id) => new mongoose.Types.ObjectId(id)) };
+  }
+
+  if (options.folderId !== undefined) {
+    query.folderId = options.folderId ? new mongoose.Types.ObjectId(options.folderId) : null;
+  }
+
   return query;
 }

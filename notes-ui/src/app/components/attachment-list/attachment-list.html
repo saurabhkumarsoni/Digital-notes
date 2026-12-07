@@ -1,0 +1,55 @@
+<div class="attachment-list">
+  <div class="attachment-header">
+    <h4>Attachments</h4>
+    <label class="btn-upload" *ngIf="noteId && !isUploading">
+      <input
+        type="file"
+        multiple
+        (change)="onFileSelect($event)"
+        style="display: none"
+      />
+      📎 Add Files
+    </label>
+  </div>
+
+  <div class="upload-progress" *ngIf="isUploading">
+    <div class="progress-bar">
+      <div class="progress-fill" [style.width.%]="uploadProgress"></div>
+    </div>
+    <div class="progress-text">Uploading... {{ uploadProgress }}%</div>
+  </div>
+
+  <div class="attachments" *ngIf="!isLoading && attachments.length > 0">
+    <div *ngFor="let attachment of attachments" class="attachment-item">
+      <span class="file-icon">{{ getFileIcon(attachment.mimeType) }}</span>
+      <div class="file-info">
+        <div class="file-name">{{ attachment.originalName }}</div>
+        <div class="file-size">{{ formatFileSize(attachment.size) }}</div>
+      </div>
+      <div class="file-actions">
+        <button
+          type="button"
+          class="btn-download"
+          (click)="downloadAttachment(attachment)"
+          title="Download"
+        >
+          ⬇️
+        </button>
+        <button
+          type="button"
+          class="btn-delete"
+          (click)="deleteAttachment(attachment)"
+          title="Delete"
+        >
+          🗑️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading" *ngIf="isLoading">Loading attachments...</div>
+
+  <div class="empty-state" *ngIf="!isLoading && attachments.length === 0 && !isUploading">
+    <p>No attachments yet. Add files to this note.</p>
+  </div>
+</div>

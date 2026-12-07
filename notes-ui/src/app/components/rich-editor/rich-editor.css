@@ -1,0 +1,132 @@
+.rich-editor {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  background: #f8f9fa;
+  border-bottom: 1px solid #ddd;
+}
+
+.content-type-selector {
+  display: flex;
+  gap: 0.3rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.btn-type {
+  padding: 0.4rem 0.8rem;
+  background: white;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #666;
+  transition: all 0.2s;
+}
+
+.btn-type:hover {
+  background: #e8f5e9;
+}
+
+.btn-type.active {
+  background: #315d48;
+  color: white;
+}
+
+.markdown-tools {
+  display: flex;
+  gap: 0.3rem;
+  margin-left: auto;
+}
+
+.btn-tool {
+  padding: 0.4rem 0.6rem;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.btn-tool:hover {
+  background: #e8f5e9;
+}
+
+.btn-preview {
+  padding: 0.4rem 0.8rem;
+  background: #315d48;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.btn-preview:hover {
+  background: #274a39;
+}
+
+.editor-content {
+  min-height: 200px;
+  flex: 1;
+}
+
+.editor-textarea {
+  width: 100%;
+  min-height: 200px;
+  padding: 1rem;
+  border: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+  resize: vertical;
+  outline: none;
+}
+
+.editor-preview {
+  padding: 1rem;
+  min-height: 200px;
+  background: white;
+}
+
+.editor-preview h1 {
+  font-size: 2rem;
+  margin: 0.5rem 0;
+}
+
+.editor-preview h2 {
+  font-size: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.editor-preview h3 {
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+}
+
+.editor-preview p {
+  margin: 0.5rem 0;
+}
+
+.editor-preview a {
+  color: #315d48;
+  text-decoration: underline;
+}
+
+.editor-preview strong {
+  font-weight: 600;
+}
+
+.editor-preview em {
+  font-style: italic;
+}
