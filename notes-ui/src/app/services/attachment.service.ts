@@ -1,3 +1,4 @@
+import { getApiUrl } from '../config/api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpEvent } from '@angular/common/http';
 import { Observable } from 'rxjs';

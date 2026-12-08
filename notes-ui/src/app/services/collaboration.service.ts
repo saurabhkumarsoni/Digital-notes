@@ -1,3 +1,4 @@
+import { getApiUrl } from '../config/api.config';
 import { Injectable } from '@angular/core';
 import { Observable, Subject } from 'rxjs';
 import { io, Socket } from 'socket.io-client';

@@ -1,3 +1,4 @@
+import { getApiUrl } from '../config/api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,7 +8,7 @@ import { Folder } from '../models/note.model';
   providedIn: 'root',
 })
 export class FolderService {
-  private apiUrl = 'http://localhost:5000/api/folders';
+  private apiUrl = getApiUrl('/api/folders');
 
   constructor(private http: HttpClient) {}
 

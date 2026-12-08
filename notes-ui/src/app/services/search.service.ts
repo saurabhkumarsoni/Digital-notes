@@ -1,3 +1,4 @@
+import { getApiUrl } from '../config/api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -33,7 +34,7 @@ export interface SearchSuggestion {
   providedIn: 'root',
 })
 export class SearchService {
-  private apiUrl = 'http://localhost:5000/api/search';
+  private apiUrl = getApiUrl('/api/search');
 
   constructor(private http: HttpClient) {}
 

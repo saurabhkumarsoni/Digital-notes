@@ -1,3 +1,4 @@
+import { getApiUrl } from '../config/api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,7 +8,7 @@ import { NoteVersion } from '../models/note.model';
   providedIn: 'root',
 })
 export class VersionService {
-  private apiUrl = 'http://localhost:5000/api/notes';
+  private apiUrl = getApiUrl('/api/notes');
 
   constructor(private http: HttpClient) {}
 

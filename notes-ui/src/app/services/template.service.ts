@@ -1,3 +1,4 @@
+import { getApiUrl } from '../config/api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -27,7 +28,7 @@ export interface TemplateVariable {
   providedIn: 'root',
 })
 export class TemplateService {
-  private apiUrl = 'http://localhost:5000/api/templates';
+  private apiUrl = getApiUrl('/api/templates');
 
   constructor(private http: HttpClient) {}
 

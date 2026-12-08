@@ -1,3 +1,4 @@
+import { getApiUrl } from '../config/api.config';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -7,7 +8,7 @@ import { Tag } from '../models/note.model';
   providedIn: 'root',
 })
 export class TagService {
-  private apiUrl = 'http://localhost:5000/api/tags';
+  private apiUrl = getApiUrl('/api/tags');
 
   constructor(private http: HttpClient) {}
 

@@ -1,3 +1,4 @@
+import { getApiUrl } from '../config/api.config';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
@@ -32,7 +33,7 @@ export interface AdminNotesPage {
 
 @Injectable({ providedIn: 'root' })
 export class AdminService {
-  private readonly apiUrl = 'http://localhost:5000/api/admin/users';
+  private readonly apiUrl = getApiUrl('/api/admin/users');
 
   constructor(private http: HttpClient) {}
 
@@ -49,7 +50,7 @@ export class AdminService {
       .set('search', search)
       .set('page', page)
       .set('limit', limit);
-    return this.http.get<AdminNotesPage>('http://localhost:5000/api/admin/notes', { params });
+    return this.http.get<AdminNotesPage>(getApiUrl('/api/admin/notes'), { params });
   }
 
   updateNote(id: string, changes: Pick<AdminNote, 'name' | 'content' | 'category' | 'priority' | 'ownerId'>) {
