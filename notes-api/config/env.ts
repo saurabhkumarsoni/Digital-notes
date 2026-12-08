@@ -22,6 +22,9 @@ const envSchema = z.object({
     .regex(/^\d+$/)
     .default("100")
     .transform((val) => Number(val)),
+  REDIS_HOST: z.string().default("localhost"),
+  REDIS_PORT: z.string().default("6379"),
+  REDIS_PASSWORD: z.string().optional(),
 });
 
 export type Env = z.infer<typeof envSchema>;

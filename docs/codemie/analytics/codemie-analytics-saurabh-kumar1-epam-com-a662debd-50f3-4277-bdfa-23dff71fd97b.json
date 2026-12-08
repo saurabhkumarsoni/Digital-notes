@@ -1,0 +1,196 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-08T06:15:50.768Z",
+    "rangeLabel": "all",
+    "agents": [
+      "claude"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 1,
+      "durationMs": 55716,
+      "turns": 4,
+      "files": 4,
+      "netLines": 0,
+      "toolCallsTotal": 5,
+      "toolSuccessRate": 100,
+      "totalCostUSD": 0.18086871000000004,
+      "cacheReadCostUSD": 0.059098710000000006,
+      "pricedSessions": 1
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "claude",
+        "total": 1,
+        "priced": 1,
+        "withLog": 1
+      }
+    ],
+    "userEmail": "saurabh_kumar1@epam.com",
+    "periodStart": "2026-12-08T06:14:51.278Z",
+    "periodEnd": "2026-12-08T06:15:46.994Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "a662debd-50f3-4277-bdfa-23dff71fd97b",
+      "agentName": "claude",
+      "provider": "ai-run-sso",
+      "title": "{ \"success\": false, \"message\": \"Failed to get templates\", \"error\": \"Cast to ObjectId failed for value \\\"demo-admin\\\" (type string) at path \\\"createdBy\\\" for model \\\"Template\\\"\" }",
+      "project": "D:\\Node\\Sticky- Notes\\Digital-notes",
+      "branch": "main",
+      "startTime": 1796710491278,
+      "durationMs": 55716,
+      "turns": 4,
+      "fileOps": 4,
+      "linesAdded": 0,
+      "linesRemoved": 0,
+      "linesModified": 0,
+      "netLines": 0,
+      "filesChanged": 0,
+      "filesWritten": 0,
+      "filesEdited": 0,
+      "toolCallsTotal": 5,
+      "toolCallsSuccess": 5,
+      "toolCallsFailure": 0,
+      "models": [
+        "claude-4-5-sonnet"
+      ],
+      "languages": [
+        "typescript"
+      ],
+      "tools": [
+        {
+          "toolName": "Read",
+          "totalCalls": 4,
+          "successCount": 4,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Grep",
+          "totalCalls": 1,
+          "successCount": 1,
+          "failureCount": 0,
+          "successRate": 100
+        }
+      ],
+      "tokens": {
+        "input": 35,
+        "output": 1177,
+        "cacheRead": 179087,
+        "cacheCreation": 15490,
+        "cacheCreation1h": 15490,
+        "total": 195789
+      },
+      "costUSD": 0.18086871000000004,
+      "cacheReadCostUSD": 0.059098710000000006,
+      "perModelCost": [
+        {
+          "model": "claude-sonnet-4-5-20250929",
+          "tokens": {
+            "input": 35,
+            "output": 1177,
+            "cacheRead": 179087,
+            "cacheCreation": 15490,
+            "cacheCreation1h": 15490,
+            "total": 195789
+          },
+          "costUSD": 0.18086871000000004,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "C:\\Users\\SaurabhKumar1\\.claude\\projects\\D--Node-Sticky--Notes-Digital-notes\\c7b488cb-e947-4118-ae92-06fbf486ca4d.jsonl",
+      "costSeries": [
+        {
+          "t": 1796710502467,
+          "cost": 0.04572678,
+          "tokens": 34302
+        },
+        {
+          "t": 1796710504414,
+          "cost": 0.06941418,
+          "tokens": 69868
+        },
+        {
+          "t": 1796710506596,
+          "cost": 0.10424832,
+          "tokens": 108710
+        },
+        {
+          "t": 1796710509571,
+          "cost": 0.13770603,
+          "tokens": 150358
+        },
+        {
+          "t": 1796710514291,
+          "cost": 0.18086871000000002,
+          "tokens": 195789
+        }
+      ],
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "dispatchesComplete": true,
+      "rootOwnCostUSD": 0.1644261,
+      "unlinkedCostUSD": 0,
+      "unlinkedAgentIds": [],
+      "observedEnd": 1796710546994,
+      "rootOwnTokens": {
+        "input": 35,
+        "output": 1177,
+        "cacheRead": 179087,
+        "cacheCreation": 15490,
+        "cacheCreation1h": 15490,
+        "total": 195789
+      },
+      "unlinkedTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "modelTimeline": [
+        {
+          "t": 1796710502467,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04572678,
+          "tokens": 34302
+        },
+        {
+          "t": 1796710504414,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0236874,
+          "tokens": 35566
+        },
+        {
+          "t": 1796710506596,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03483414,
+          "tokens": 38842
+        },
+        {
+          "t": 1796710509571,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03345771,
+          "tokens": 41648
+        },
+        {
+          "t": 1796710514291,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04316268,
+          "tokens": 45431
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}

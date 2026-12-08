@@ -16,6 +16,11 @@ import tagRoutes from "@/routes/tagRoutes";
 import folderRoutes from "@/routes/folderRoutes";
 import versionRoutes from "@/routes/versionRoutes";
 import attachmentRoutes from "@/routes/attachmentRoutes";
+import sharingRoutes from "@/routes/sharingRoutes";
+import encryptionRoutes from "@/routes/encryptionRoutes";
+import templateRoutes from "@/routes/templateRoutes";
+import exportRoutes from "@/routes/exportRoutes";
+import searchRoutes from "@/routes/searchRoutes";
 import healthRoutes from "@/routes/healthRoutes";
 import logger from "@/utils/logger";
 
@@ -72,6 +77,11 @@ app.use("/api/notes", attachmentRoutes); // Attachment routes under /api/notes/:
 app.use("/api", attachmentRoutes); // Global attachment routes /api/attachments/:id
 app.use("/api/tags", tagRoutes);
 app.use("/api/folders", folderRoutes);
+app.use("/api", sharingRoutes); // Sharing routes
+app.use("/api", encryptionRoutes); // Encryption routes
+app.use("/api", templateRoutes); // Template routes
+app.use("/api", exportRoutes); // Export routes
+app.use("/api", searchRoutes); // Search routes
 
 // Error handling
 app.use(notFound);

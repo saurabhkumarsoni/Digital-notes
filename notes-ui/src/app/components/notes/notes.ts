@@ -14,6 +14,17 @@ import { FolderSidebar } from '../folder-sidebar/folder-sidebar';
 import { RichEditor } from '../rich-editor/rich-editor';
 import { VersionHistory } from '../version-history/version-history';
 import { AttachmentList } from '../attachment-list/attachment-list';
+// Phase 2 imports
+import { ShareModal } from '../share-modal/share-modal';
+import { EncryptionDialog } from '../encryption-dialog/encryption-dialog';
+import { TemplateSelector } from '../template-selector/template-selector';
+import { ExportDialog } from '../export-dialog/export-dialog';
+import { CollaborationIndicator } from '../collaboration-indicator/collaboration-indicator';
+import { SearchService } from '../../services/search.service';
+import { SharingService } from '../../services/sharing.service';
+import { EncryptionService } from '../../services/encryption.service';
+import { CollaborationService } from '../../services/collaboration.service';
+import { AuthService } from '../../services/auth.service';
 
 type NoteView = 'all' | 'pinned' | 'important' | 'archived';
 
@@ -30,6 +41,11 @@ type NoteView = 'all' | 'pinned' | 'important' | 'archived';
     RichEditor,
     VersionHistory,
     AttachmentList,
+    ShareModal,
+    EncryptionDialog,
+    TemplateSelector,
+    ExportDialog,
+    CollaborationIndicator,
   ],
   templateUrl: './notes.html',
   styleUrl: './notes.css',
@@ -68,9 +84,27 @@ export class Notes implements OnInit, OnDestroy {
   lastAutoSaveTime: Date | null = null;
   autoSaveStatus = '';
   showTagManager = false;
-  showFolderSidebar = true;
+  showFolderSidebar = false;
   private destroy$ = new Subject<void>();
   private autoSaveTimer?: ReturnType<typeof setTimeout>;
+
+  // Phase 2: New state variables
+  showShareModal = false;
+  showEncryptionDialog = false;
+  showTemplateSelector = false;
+  showExportDialog = false;
+  selectedNoteForAction: string | null = null;
+  selectedNotesForExport: string[] = [];
+  isNoteEncrypted = false;
+  encryptionHint: string | null = null;
+  isAdvancedSearchOpen = false;
+  searchFilters = {
+    category: '',
+    priority: '',
+    tags: [] as string[],
+    dateFrom: '',
+    dateTo: ''
+  };
 
   constructor(
     private noteService: NoteService,
@@ -78,7 +112,12 @@ export class Notes implements OnInit, OnDestroy {
     private folderService: FolderService,
     private fb: FormBuilder,
     private cdr: ChangeDetectorRef,
-    private zone: NgZone
+    private zone: NgZone,
+    private searchService: SearchService,
+    private sharingService: SharingService,
+    private encryptionService: EncryptionService,
+    private collaborationService: CollaborationService,
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
@@ -97,6 +136,7 @@ export class Notes implements OnInit, OnDestroy {
     });
     this.getAllNotes();
     this.setupAutoSave();
+    this.initializeCollaboration(); // Phase 2: Real-time collaboration
   }
 
   ngOnDestroy(): void {
@@ -105,6 +145,8 @@ export class Notes implements OnInit, OnDestroy {
     if (this.autoSaveTimer) {
       clearTimeout(this.autoSaveTimer);
     }
+    // Phase 2: Disconnect collaboration
+    this.collaborationService.disconnect();
   }
 
   get viewTitle(): string {
@@ -461,5 +503,188 @@ export class Notes implements OnInit, OnDestroy {
     this.selectedFolderId = null;
     this.currentPage = 1;
     this.getAllNotes();
+  }
+
+  // ============ Phase 2: Sharing & Permissions ============
+  openShareModal(noteId: string): void {
+    this.selectedNoteForAction = noteId;
+    this.showShareModal = true;
+  }
+
+  closeShareModal(): void {
+    this.showShareModal = false;
+    this.selectedNoteForAction = null;
+  }
+
+  // ============ Phase 2: Encryption ============
+  openEncryptionDialog(noteId: string): void {
+    this.selectedNoteForAction = noteId;
+
+    // Check if note is encrypted
+    this.encryptionService.getEncryptionInfo(noteId).subscribe({
+      next: (response) => {
+        this.isNoteEncrypted = true;
+        this.encryptionHint = response.data.hint;
+        this.showEncryptionDialog = true;
+      },
+      error: () => {
+        // Note is not encrypted
+        this.isNoteEncrypted = false;
+        this.encryptionHint = null;
+        this.showEncryptionDialog = true;
+      }
+    });
+  }
+
+  closeEncryptionDialog(): void {
+    this.showEncryptionDialog = false;
+    this.selectedNoteForAction = null;
+    this.isNoteEncrypted = false;
+    this.encryptionHint = null;
+  }
+
+  onEncryptionSuccess(data: any): void {
+    if (data.decrypted) {
+      // Permanently decrypted
+      this.getAllNotes();
+    } else if (data.name && data.content) {
+      // Temporary decryption - open in editor
+      const note = this.notes.find(n => n._id === this.selectedNoteForAction);
+      if (note) {
+        this.openEdit({ ...note, name: data.name, content: data.content });
+      }
+    } else {
+      // Encrypted
+      this.getAllNotes();
+    }
+  }
+
+  // ============ Phase 2: Templates ============
+  openTemplateSelector(): void {
+    this.showTemplateSelector = true;
+  }
+
+  closeTemplateSelector(): void {
+    this.showTemplateSelector = false;
+  }
+
+  onTemplateNoteCreated(note: any): void {
+    this.getAllNotes();
+    Swal.fire({
+      toast: true,
+      position: 'top-end',
+      title: 'Note created from template',
+      icon: 'success',
+      showConfirmButton: false,
+      timer: 2000
+    });
+  }
+
+  // ============ Phase 2: Advanced Search ============
+  toggleAdvancedSearch(): void {
+    this.isAdvancedSearchOpen = !this.isAdvancedSearchOpen;
+  }
+
+  performAdvancedSearch(): void {
+    if (!this.searchTerm.trim()) {
+      Swal.fire('Error', 'Please enter a search query', 'error');
+      return;
+    }
+
+    this.isLoading = true;
+    this.searchService.search({
+      q: this.searchTerm.trim(),
+      category: this.searchFilters.category || undefined,
+      priority: this.searchFilters.priority || undefined,
+      tags: this.searchFilters.tags.length > 0 ? this.searchFilters.tags : undefined,
+      folderId: this.selectedFolderId || undefined,
+      fromDate: this.searchFilters.dateFrom || undefined,
+      toDate: this.searchFilters.dateTo || undefined,
+      page: this.currentPage,
+      limit: this.limit
+    }).subscribe({
+      next: (response) => {
+        this.notes = response.data as any[];
+        this.totalPages = response.totalPages;
+        this.totalNotes = response.total;
+        this.isLoading = false;
+      },
+      error: (error) => {
+        this.isLoading = false;
+        Swal.fire('Error', 'Search failed', 'error');
+      }
+    });
+  }
+
+  clearAdvancedSearch(): void {
+    this.searchFilters = {
+      category: '',
+      priority: '',
+      tags: [],
+      dateFrom: '',
+      dateTo: ''
+    };
+    this.searchTerm = '';
+    this.isAdvancedSearchOpen = false;
+    this.getAllNotes();
+  }
+
+  // ============ Phase 2: Export ============
+  toggleNoteSelection(noteId: string): void {
+    const index = this.selectedNotesForExport.indexOf(noteId);
+    if (index > -1) {
+      this.selectedNotesForExport.splice(index, 1);
+    } else {
+      this.selectedNotesForExport.push(noteId);
+    }
+  }
+
+  selectAllNotes(): void {
+    this.selectedNotesForExport = this.notes.map(n => n._id!);
+  }
+
+  deselectAllNotes(): void {
+    this.selectedNotesForExport = [];
+  }
+
+  openExportDialog(): void {
+    if (this.selectedNotesForExport.length === 0) {
+      Swal.fire('Error', 'Please select at least one note to export', 'error');
+      return;
+    }
+    this.showExportDialog = true;
+  }
+
+  closeExportDialog(): void {
+    this.showExportDialog = false;
+  }
+
+  // ============ Phase 2: Real-time Collaboration ============
+  initializeCollaboration(): void {
+    const token = this.authService.getToken();
+    if (token) {
+      this.collaborationService.connect(token);
+
+      this.collaborationService.connected$.pipe(takeUntil(this.destroy$)).subscribe((connected) => {
+        if (connected) {
+          console.log('✅ Connected to collaboration server');
+        }
+      });
+
+      this.collaborationService.editApplied$.pipe(takeUntil(this.destroy$)).subscribe((data) => {
+        // Handle remote edits (would apply to editor content)
+        console.log('Remote edit received:', data);
+      });
+    }
+  }
+
+  joinNoteCollaboration(noteId: string): void {
+    this.collaborationService.joinNote(noteId);
+  }
+
+  leaveNoteCollaboration(): void {
+    if (this.editingNoteId) {
+      this.collaborationService.leaveNote(this.editingNoteId);
+    }
   }
 }

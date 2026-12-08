@@ -24,6 +24,7 @@ export const swaggerSpec = swaggerJsDoc({
       { name: "Auth", description: "Registration, login, and profile management" },
       { name: "Admin", description: "Admin-only user management" },
       { name: "Notes", description: "Create, search, and manage notes" },
+      { name: "Sharing", description: "Share notes and manage permissions" },
     ],
     components: {
       securitySchemes: {
@@ -165,6 +166,16 @@ export const swaggerSpec = swaggerJsDoc({
           type: "object",
           properties: { message: { type: "string" } },
         },
+        User: {
+          type: "object",
+          properties: {
+            _id: { type: "string" },
+            email: { type: "string", format: "email" },
+            firstName: { type: "string" },
+            lastName: { type: "string" },
+            userId: { type: "string" },
+          },
+        },
       },
       parameters: {
         Search: {
@@ -233,6 +244,10 @@ export const swaggerSpec = swaggerJsDoc({
         },
         NotFound: {
           description: "The requested resource was not found",
+          content: { "application/json": { schema: { $ref: "#/components/schemas/ApiError" } } },
+        },
+        BadRequest: {
+          description: "Bad request or validation error",
           content: { "application/json": { schema: { $ref: "#/components/schemas/ApiError" } } },
         },
         ServerError: {

@@ -1,11 +1,15 @@
 :host { display: block; }
 .notes-page {
   display: flex;
+  width: 100%;
+  min-width: 0;
   min-height: calc(100vh - 68px);
   padding-bottom: max(48px, env(safe-area-inset-bottom));
+  overflow-x: clip;
 }
 
 .folder-sidebar-wrapper {
+  flex: 0 0 280px;
   width: 280px;
   min-width: 280px;
   background: #f8f9fa;
@@ -16,9 +20,14 @@
   height: calc(100vh - 68px);
 }
 
-.dashboard-shell {
-  flex: 1;
+.notes-page > .dashboard-shell {
+  flex: 1 1 0;
+  width: auto;
+  max-width: 1480px;
   min-width: 0;
+  box-sizing: border-box;
+  margin-inline: auto;
+  padding-inline: 24px;
   transition: margin-left 0.3s ease;
 }
 
@@ -155,7 +164,7 @@
   }
 
   .dashboard-shell.with-sidebar {
-    margin-left: 280px;
+    margin-left: 0;
   }
 }
 
@@ -165,8 +174,10 @@
   }
 
   .folder-sidebar-wrapper {
+    flex: 0 0 auto;
     position: relative;
     width: 100%;
+    min-width: 0;
     height: auto;
     max-height: 300px;
     border-right: none;
@@ -185,4 +196,122 @@
   .toggle-tags-button span {
     display: none;
   }
+}
+
+@media (max-width: 600px) {
+  .notes-page > .dashboard-shell {
+    padding-inline: 14px;
+  }
+}
+
+/* ============ Phase 2: Additional Styles ============ */
+
+/* Advanced Search Panel */
+.advanced-search-panel {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.advanced-search-panel h3 {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.search-filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-select, .filter-input {
+  padding: 0.5rem;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  background: white;
+}
+
+.filter-select {
+  min-width: 150px;
+}
+
+.filter-input {
+  min-width: 140px;
+}
+
+.btn-primary {
+  padding: 0.5rem 1rem;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #2563eb;
+}
+
+.btn-secondary {
+  padding: 0.5rem 1rem;
+  background-color: #6b7280;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.btn-secondary:hover {
+  background-color: #4b5563;
+}
+
+/* Note Card Enhancements */
+.card-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topline-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.note-checkbox {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+.icon-action {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+  color: #6b7280;
+  transition: color 0.2s;
+}
+
+.icon-action:hover {
+  color: #111827;
+}
+
+.icon-action svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
 }

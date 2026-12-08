@@ -32,6 +32,12 @@ export interface INote {
   // Phase 1: Auto-save
   isDraft: boolean;
   lastAutoSavedAt: Date | null;
+  // Phase 2: Sharing
+  isPublic: boolean;
+  publicId: string | null;
+  publicPassword: string | null;
+  sharedWith: mongoose.Types.ObjectId[];
+  lastEditedBy: mongoose.Types.ObjectId | null;
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -97,12 +103,40 @@ const noteSchema = new mongoose.Schema<INote>(
       type: Date,
       default: null,
     },
+    // Phase 2: Sharing fields
+    isPublic: {
+      type: Boolean,
+      default: false,
+    },
+    publicId: {
+      type: String,
+      default: null,
+      unique: true,
+      sparse: true, // Allow multiple null values
+    },
+    publicPassword: {
+      type: String,
+      default: null,
+      select: false, // Don't include in queries by default
+    },
+    sharedWith: {
+      type: [mongoose.Schema.Types.ObjectId],
+      ref: "SharedNote",
+      default: [],
+    },
+    lastEditedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
   },
   { timestamps: true }
 );
 
 noteSchema.index({ userId: 1, isArchived: 1, isPinned: -1, createdAt: -1 });
 noteSchema.index({ userId: 1, isArchived: 1, isImportant: 1, createdAt: -1 });
+// Text index for full-text search
+noteSchema.index({ name: "text", content: "text" }, { weights: { name: 10, content: 5 } });
 
 const Note = mongoose.model<INote>("Note", noteSchema);
 export default Note;

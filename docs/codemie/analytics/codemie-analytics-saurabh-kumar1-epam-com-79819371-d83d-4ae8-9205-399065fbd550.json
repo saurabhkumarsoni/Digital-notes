@@ -1,0 +1,1561 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-07T12:13:48.714Z",
+    "rangeLabel": "all",
+    "agents": [
+      "claude"
+    ],
+    "projectFilter": "all",
+    "totals": {
+      "sessions": 1,
+      "durationMs": 350971315,
+      "turns": 197,
+      "files": 78,
+      "netLines": 6630,
+      "toolCallsTotal": 256,
+      "toolSuccessRate": 91.8,
+      "totalCostUSD": 20.02143165,
+      "cacheReadCostUSD": 5.8116613500000005,
+      "pricedSessions": 1
+    },
+    "unpricedModels": [],
+    "estimatedModels": [],
+    "localModels": [],
+    "coverage": [
+      {
+        "agentName": "claude",
+        "total": 1,
+        "priced": 1,
+        "withLog": 1
+      }
+    ],
+    "userEmail": "saurabh_kumar1@epam.com",
+    "periodStart": "2026-12-03T10:44:16.240Z",
+    "periodEnd": "2026-12-07T12:13:47.555Z"
+  },
+  "sessions": [
+    {
+      "sessionId": "79819371-d83d-4ae8-9205-399065fbd550",
+      "agentName": "claude",
+      "provider": "ai-run-sso",
+      "title": "can check what are in phase 1",
+      "project": "D:\\Node\\Sticky- Notes\\Digital-notes",
+      "branch": "main",
+      "startTime": 1796294656240,
+      "durationMs": 350971315,
+      "turns": 197,
+      "fileOps": 78,
+      "linesAdded": 6799,
+      "linesRemoved": 169,
+      "linesModified": 0,
+      "netLines": 6630,
+      "filesChanged": 63,
+      "filesWritten": 49,
+      "filesEdited": 25,
+      "toolCallsTotal": 256,
+      "toolCallsSuccess": 235,
+      "toolCallsFailure": 21,
+      "models": [
+        "claude-4-5-sonnet"
+      ],
+      "languages": [
+        "typescript",
+        "markdown",
+        "javascript",
+        "json"
+      ],
+      "tools": [
+        {
+          "toolName": "Edit",
+          "totalCalls": 89,
+          "successCount": 87,
+          "failureCount": 2,
+          "successRate": 97.75280898876404
+        },
+        {
+          "toolName": "Write",
+          "totalCalls": 49,
+          "successCount": 49,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Read",
+          "totalCalls": 41,
+          "successCount": 41,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "PowerShell",
+          "totalCalls": 40,
+          "successCount": 21,
+          "failureCount": 19,
+          "successRate": 52.5
+        },
+        {
+          "toolName": "Bash",
+          "totalCalls": 24,
+          "successCount": 24,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Glob",
+          "totalCalls": 10,
+          "successCount": 10,
+          "failureCount": 0,
+          "successRate": 100
+        },
+        {
+          "toolName": "Grep",
+          "totalCalls": 3,
+          "successCount": 3,
+          "failureCount": 0,
+          "successRate": 100
+        }
+      ],
+      "tokens": {
+        "input": 1280,
+        "output": 127175,
+        "cacheRead": 17611095,
+        "cacheCreation": 1834418,
+        "cacheCreation1h": 1834418,
+        "total": 19573968
+      },
+      "costUSD": 20.02143165,
+      "cacheReadCostUSD": 5.8116613500000005,
+      "perModelCost": [
+        {
+          "model": "claude-sonnet-4-5-20250929",
+          "tokens": {
+            "input": 1280,
+            "output": 127175,
+            "cacheRead": 17611095,
+            "cacheCreation": 1834418,
+            "cacheCreation1h": 1834418,
+            "total": 19573968
+          },
+          "costUSD": 20.02143165,
+          "unpriced": false
+        }
+      ],
+      "hadLog": true,
+      "agentSessionFile": "C:\\Users\\SaurabhKumar1\\.claude\\projects\\D--Node-Sticky--Notes-Digital-notes\\a28145f5-a146-4d08-be0e-a8ffde78b297.jsonl",
+      "costSeries": [
+        {
+          "t": 1796637867720,
+          "cost": 0.07695138,
+          "tokens": 33470
+        },
+        {
+          "t": 1796637970561,
+          "cost": 0.45959496,
+          "tokens": 236939
+        },
+        {
+          "t": 1796638004009,
+          "cost": 0.6531145500000001,
+          "tokens": 487009
+        },
+        {
+          "t": 1796638038714,
+          "cost": 1.00364484,
+          "tokens": 756375
+        },
+        {
+          "t": 1796638078804,
+          "cost": 1.21668789,
+          "tokens": 1055484
+        },
+        {
+          "t": 1796638132003,
+          "cost": 1.54971696,
+          "tokens": 1369568
+        },
+        {
+          "t": 1796638147211,
+          "cost": 1.89535665,
+          "tokens": 1692206
+        },
+        {
+          "t": 1796638203468,
+          "cost": 2.09034111,
+          "tokens": 2031912
+        },
+        {
+          "t": 1796638236261,
+          "cost": 2.2534640699999993,
+          "tokens": 2386257
+        },
+        {
+          "t": 1796638270349,
+          "cost": 2.4424220699999992,
+          "tokens": 2767205
+        },
+        {
+          "t": 1796638303648,
+          "cost": 2.957097989999999,
+          "tokens": 3179712
+        },
+        {
+          "t": 1796638376287,
+          "cost": 3.544880459999999,
+          "tokens": 3628685
+        },
+        {
+          "t": 1796638424046,
+          "cost": 4.199568119999999,
+          "tokens": 4106768
+        },
+        {
+          "t": 1796638477808,
+          "cost": 5.358407009999999,
+          "tokens": 4609022
+        },
+        {
+          "t": 1796638511284,
+          "cost": 5.599146959999999,
+          "tokens": 5137877
+        },
+        {
+          "t": 1796638572054,
+          "cost": 5.857821749999999,
+          "tokens": 5687495
+        },
+        {
+          "t": 1796638662004,
+          "cost": 6.645780239999999,
+          "tokens": 6262183
+        },
+        {
+          "t": 1796638701984,
+          "cost": 6.924399899999998,
+          "tokens": 6862832
+        },
+        {
+          "t": 1796638742041,
+          "cost": 7.188551369999999,
+          "tokens": 7479602
+        },
+        {
+          "t": 1796638819222,
+          "cost": 8.637757589999998,
+          "tokens": 8112665
+        },
+        {
+          "t": 1796638869815,
+          "cost": 8.983968179999998,
+          "tokens": 8893143
+        },
+        {
+          "t": 1796638898406,
+          "cost": 9.91721907,
+          "tokens": 9556160
+        },
+        {
+          "t": 1796638936188,
+          "cost": 10.882567739999999,
+          "tokens": 10239729
+        },
+        {
+          "t": 1796638970624,
+          "cost": 11.85282582,
+          "tokens": 10936836
+        },
+        {
+          "t": 1796639010467,
+          "cost": 12.168426929999999,
+          "tokens": 11651439
+        },
+        {
+          "t": 1796639077053,
+          "cost": 13.214520989999999,
+          "tokens": 12385642
+        },
+        {
+          "t": 1796639168511,
+          "cost": 14.287185659999999,
+          "tokens": 13142075
+        },
+        {
+          "t": 1796639299739,
+          "cost": 14.610127619999998,
+          "tokens": 13586971
+        },
+        {
+          "t": 1796639378465,
+          "cost": 14.780798999999996,
+          "tokens": 13839520
+        },
+        {
+          "t": 1796639452785,
+          "cost": 15.077406629999997,
+          "tokens": 14138359
+        },
+        {
+          "t": 1796639517300,
+          "cost": 15.613441469999996,
+          "tokens": 14482328
+        },
+        {
+          "t": 1796639653165,
+          "cost": 16.380904319999996,
+          "tokens": 14891635
+        },
+        {
+          "t": 1796639750408,
+          "cost": 16.806906599999998,
+          "tokens": 15380426
+        },
+        {
+          "t": 1796639965813,
+          "cost": 17.116574309999997,
+          "tokens": 15912270
+        },
+        {
+          "t": 1796640129996,
+          "cost": 17.415233219999998,
+          "tokens": 16470248
+        },
+        {
+          "t": 1796640171904,
+          "cost": 17.641554149999997,
+          "tokens": 17044394
+        },
+        {
+          "t": 1796640494016,
+          "cost": 17.904263849999996,
+          "tokens": 17634435
+        },
+        {
+          "t": 1796645448494,
+          "cost": 19.450736579999994,
+          "tokens": 18265076
+        },
+        {
+          "t": 1796645490012,
+          "cost": 19.743313919999988,
+          "tokens": 18911867
+        },
+        {
+          "t": 1796645555048,
+          "cost": 20.02143164999999,
+          "tokens": 19573968
+        }
+      ],
+      "costSource": "native-estimate",
+      "costBasis": "standard-api-tokens",
+      "dispatchesComplete": true,
+      "rootOwnCostUSD": 18.2013015,
+      "unlinkedCostUSD": 0,
+      "unlinkedAgentIds": [],
+      "observedEnd": 1796645627555,
+      "rootOwnTokens": {
+        "input": 1280,
+        "output": 127175,
+        "cacheRead": 17611095,
+        "cacheCreation": 1834418,
+        "cacheCreation1h": 1834418,
+        "total": 19573968
+      },
+      "unlinkedTokens": {
+        "input": 0,
+        "output": 0,
+        "cacheRead": 0,
+        "cacheCreation": 0,
+        "cacheCreation1h": 0,
+        "total": 0
+      },
+      "modelTimeline": [
+        {
+          "t": 1796637867720,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.07695138,
+          "tokens": 33470
+        },
+        {
+          "t": 1796637870489,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.07641678,
+          "tokens": 33677
+        },
+        {
+          "t": 1796637874738,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0489291,
+          "tokens": 39029
+        },
+        {
+          "t": 1796637936456,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.07834398,
+          "tokens": 39397
+        },
+        {
+          "t": 1796637939075,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.07882281,
+          "tokens": 43233
+        },
+        {
+          "t": 1796637970561,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.10013091,
+          "tokens": 48133
+        },
+        {
+          "t": 1796637981998,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0422367,
+          "tokens": 48728
+        },
+        {
+          "t": 1796637987648,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06129024,
+          "tokens": 49355
+        },
+        {
+          "t": 1796637994767,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03689631,
+          "tokens": 50251
+        },
+        {
+          "t": 1796637998734,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02695341,
+          "tokens": 50627
+        },
+        {
+          "t": 1796638004009,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02614293,
+          "tokens": 51109
+        },
+        {
+          "t": 1796638012767,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05311284,
+          "tokens": 52454
+        },
+        {
+          "t": 1796638015049,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02743257,
+          "tokens": 52610
+        },
+        {
+          "t": 1796638019436,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04201131,
+          "tokens": 53868
+        },
+        {
+          "t": 1796638023716,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.17428158,
+          "tokens": 54143
+        },
+        {
+          "t": 1796638038714,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05369199,
+          "tokens": 56291
+        },
+        {
+          "t": 1796638054279,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06918153,
+          "tokens": 58623
+        },
+        {
+          "t": 1796638056644,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03529845,
+          "tokens": 58760
+        },
+        {
+          "t": 1796638059552,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02153448,
+          "tokens": 58894
+        },
+        {
+          "t": 1796638067930,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04271916,
+          "tokens": 60829
+        },
+        {
+          "t": 1796638078804,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04430943,
+          "tokens": 62003
+        },
+        {
+          "t": 1796638083383,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02997489,
+          "tokens": 62279
+        },
+        {
+          "t": 1796638096139,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.22847748,
+          "tokens": 62500
+        },
+        {
+          "t": 1796638116316,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02427381,
+          "tokens": 62725
+        },
+        {
+          "t": 1796638128419,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02450679,
+          "tokens": 63056
+        },
+        {
+          "t": 1796638132003,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0257961,
+          "tokens": 63524
+        },
+        {
+          "t": 1796638134505,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02550735,
+          "tokens": 63960
+        },
+        {
+          "t": 1796638137462,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.23871408,
+          "tokens": 64115
+        },
+        {
+          "t": 1796638139896,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02635149,
+          "tokens": 64537
+        },
+        {
+          "t": 1796638144471,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0284856,
+          "tokens": 64945
+        },
+        {
+          "t": 1796638147211,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02658117,
+          "tokens": 65081
+        },
+        {
+          "t": 1796638161243,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05538852,
+          "tokens": 67102
+        },
+        {
+          "t": 1796638163857,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0375144,
+          "tokens": 67361
+        },
+        {
+          "t": 1796638166671,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04338939,
+          "tokens": 67976
+        },
+        {
+          "t": 1796638192305,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03157308,
+          "tokens": 68452
+        },
+        {
+          "t": 1796638203468,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02711907,
+          "tokens": 68815
+        },
+        {
+          "t": 1796638205968,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02701941,
+          "tokens": 69238
+        },
+        {
+          "t": 1796638210402,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02869977,
+          "tokens": 69904
+        },
+        {
+          "t": 1796638216758,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04048077,
+          "tokens": 71268
+        },
+        {
+          "t": 1796638220990,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03070221,
+          "tokens": 71438
+        },
+        {
+          "t": 1796638236261,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0362208,
+          "tokens": 72497
+        },
+        {
+          "t": 1796638239030,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02930433,
+          "tokens": 72666
+        },
+        {
+          "t": 1796638248710,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04498197,
+          "tokens": 75538
+        },
+        {
+          "t": 1796638256542,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03758898,
+          "tokens": 76513
+        },
+        {
+          "t": 1796638260337,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03090648,
+          "tokens": 76685
+        },
+        {
+          "t": 1796638270349,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04617624,
+          "tokens": 79546
+        },
+        {
+          "t": 1796638273118,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.34346928,
+          "tokens": 79957
+        },
+        {
+          "t": 1796638278330,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0416889,
+          "tokens": 80880
+        },
+        {
+          "t": 1796638281124,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03260994,
+          "tokens": 81049
+        },
+        {
+          "t": 1796638291362,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04670226,
+          "tokens": 83743
+        },
+        {
+          "t": 1796638303648,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05020554,
+          "tokens": 86878
+        },
+        {
+          "t": 1796638308053,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03605811,
+          "tokens": 87417
+        },
+        {
+          "t": 1796638310850,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03314058,
+          "tokens": 87586
+        },
+        {
+          "t": 1796638328363,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05797374,
+          "tokens": 90832
+        },
+        {
+          "t": 1796638373060,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.42429948,
+          "tokens": 91483
+        },
+        {
+          "t": 1796638376287,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03631056,
+          "tokens": 91655
+        },
+        {
+          "t": 1796638392314,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05412726,
+          "tokens": 93742
+        },
+        {
+          "t": 1796638398839,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.44362758,
+          "tokens": 94409
+        },
+        {
+          "t": 1796638413813,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.066759,
+          "tokens": 96202
+        },
+        {
+          "t": 1796638419153,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04834203,
+          "tokens": 96615
+        },
+        {
+          "t": 1796638424046,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04183179,
+          "tokens": 97115
+        },
+        {
+          "t": 1796638434881,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05498328,
+          "tokens": 98369
+        },
+        {
+          "t": 1796638439451,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04838328,
+          "tokens": 98912
+        },
+        {
+          "t": 1796638451084,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.48859998,
+          "tokens": 100297
+        },
+        {
+          "t": 1796638456937,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.48630978,
+          "tokens": 100967
+        },
+        {
+          "t": 1796638477808,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.08056257,
+          "tokens": 103709
+        },
+        {
+          "t": 1796638481480,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05281947,
+          "tokens": 103885
+        },
+        {
+          "t": 1796638496462,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05734212,
+          "tokens": 105598
+        },
+        {
+          "t": 1796638499050,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04474074,
+          "tokens": 105864
+        },
+        {
+          "t": 1796638508697,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04556046,
+          "tokens": 106670
+        },
+        {
+          "t": 1796638511284,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04027716,
+          "tokens": 106838
+        },
+        {
+          "t": 1796638522845,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05372961,
+          "tokens": 108146
+        },
+        {
+          "t": 1796638525226,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04426059,
+          "tokens": 108403
+        },
+        {
+          "t": 1796638535052,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0391578,
+          "tokens": 108631
+        },
+        {
+          "t": 1796638557100,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06228618,
+          "tokens": 111635
+        },
+        {
+          "t": 1796638572054,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05924061,
+          "tokens": 112803
+        },
+        {
+          "t": 1796638605840,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.56287968,
+          "tokens": 113038
+        },
+        {
+          "t": 1796638627837,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04224627,
+          "tokens": 113421
+        },
+        {
+          "t": 1796638642184,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06111204,
+          "tokens": 114999
+        },
+        {
+          "t": 1796638653171,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06302703,
+          "tokens": 116161
+        },
+        {
+          "t": 1796638662004,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05869347,
+          "tokens": 117069
+        },
+        {
+          "t": 1796638670251,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06198192,
+          "tokens": 118232
+        },
+        {
+          "t": 1796638687000,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.07213173,
+          "tokens": 120012
+        },
+        {
+          "t": 1796638690084,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0513612,
+          "tokens": 120192
+        },
+        {
+          "t": 1796638697621,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04515027,
+          "tokens": 120763
+        },
+        {
+          "t": 1796638701984,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04799454,
+          "tokens": 121450
+        },
+        {
+          "t": 1796638704835,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04413222,
+          "tokens": 121614
+        },
+        {
+          "t": 1796638715321,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05283333,
+          "tokens": 122626
+        },
+        {
+          "t": 1796638721191,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0575949,
+          "tokens": 123551
+        },
+        {
+          "t": 1796638723769,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04793052,
+          "tokens": 123729
+        },
+        {
+          "t": 1796638742041,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0616605,
+          "tokens": 125250
+        },
+        {
+          "t": 1796638794603,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.65041218,
+          "tokens": 125789
+        },
+        {
+          "t": 1796638800548,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.65168928,
+          "tokens": 126247
+        },
+        {
+          "t": 1796638804737,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05056887,
+          "tokens": 126425
+        },
+        {
+          "t": 1796638814476,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05053653,
+          "tokens": 127216
+        },
+        {
+          "t": 1796638819222,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04599936,
+          "tokens": 127386
+        },
+        {
+          "t": 1796638832530,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05913039,
+          "tokens": 128783
+        },
+        {
+          "t": 1796638835673,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0492624,
+          "tokens": 128952
+        },
+        {
+          "t": 1796638847259,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0746757,
+          "tokens": 129788
+        },
+        {
+          "t": 1796638859962,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06148857,
+          "tokens": 130649
+        },
+        {
+          "t": 1796638865450,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0543345,
+          "tokens": 131091
+        },
+        {
+          "t": 1796638869815,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04731903,
+          "tokens": 131215
+        },
+        {
+          "t": 1796638872512,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05798925,
+          "tokens": 131309
+        },
+        {
+          "t": 1796638881576,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05487834,
+          "tokens": 131952
+        },
+        {
+          "t": 1796638884590,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04983033,
+          "tokens": 132184
+        },
+        {
+          "t": 1796638890899,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06480969,
+          "tokens": 133347
+        },
+        {
+          "t": 1796638898406,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.70574328,
+          "tokens": 134225
+        },
+        {
+          "t": 1796638914049,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.72289338,
+          "tokens": 135624
+        },
+        {
+          "t": 1796638921162,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0689601,
+          "tokens": 136383
+        },
+        {
+          "t": 1796638928698,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05310855,
+          "tokens": 136760
+        },
+        {
+          "t": 1796638931603,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04915746,
+          "tokens": 137088
+        },
+        {
+          "t": 1796638936188,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.07122918,
+          "tokens": 137714
+        },
+        {
+          "t": 1796638940590,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05623629,
+          "tokens": 138112
+        },
+        {
+          "t": 1796638951697,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0623073,
+          "tokens": 139023
+        },
+        {
+          "t": 1796638957716,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06085299,
+          "tokens": 139639
+        },
+        {
+          "t": 1796638962878,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.74008968,
+          "tokens": 139975
+        },
+        {
+          "t": 1796638970624,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05077182,
+          "tokens": 140358
+        },
+        {
+          "t": 1796638979291,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05678475,
+          "tokens": 141135
+        },
+        {
+          "t": 1796638987240,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06280164,
+          "tokens": 141968
+        },
+        {
+          "t": 1796638998047,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.07199808,
+          "tokens": 143229
+        },
+        {
+          "t": 1796639003455,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06420414,
+          "tokens": 143830
+        },
+        {
+          "t": 1796639010467,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0598125,
+          "tokens": 144441
+        },
+        {
+          "t": 1796639018665,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0676269,
+          "tokens": 145495
+        },
+        {
+          "t": 1796639024570,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06565086,
+          "tokens": 146218
+        },
+        {
+          "t": 1796639032258,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.78300288,
+          "tokens": 146528
+        },
+        {
+          "t": 1796639073284,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.07011543,
+          "tokens": 147837
+        },
+        {
+          "t": 1796639077053,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05969799,
+          "tokens": 148125
+        },
+        {
+          "t": 1796639115046,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.09025401,
+          "tokens": 150659
+        },
+        {
+          "t": 1796639149267,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0536646,
+          "tokens": 150869
+        },
+        {
+          "t": 1796639159353,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.81503598,
+          "tokens": 151188
+        },
+        {
+          "t": 1796639165100,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05704974,
+          "tokens": 151483
+        },
+        {
+          "t": 1796639168511,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05666034,
+          "tokens": 152234
+        },
+        {
+          "t": 1796639172250,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0520905,
+          "tokens": 152337
+        },
+        {
+          "t": 1796639179505,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06292803,
+          "tokens": 153162
+        },
+        {
+          "t": 1796639275012,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.10958838,
+          "tokens": 44275
+        },
+        {
+          "t": 1796639290062,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05171133,
+          "tokens": 46875
+        },
+        {
+          "t": 1796639299739,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04662372,
+          "tokens": 48247
+        },
+        {
+          "t": 1796639304297,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02731905,
+          "tokens": 48621
+        },
+        {
+          "t": 1796639361913,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05094243,
+          "tokens": 49094
+        },
+        {
+          "t": 1796639367320,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02298648,
+          "tokens": 49716
+        },
+        {
+          "t": 1796639370303,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.02998776,
+          "tokens": 51360
+        },
+        {
+          "t": 1796639378465,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.03943566,
+          "tokens": 53758
+        },
+        {
+          "t": 1796639394823,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05079822,
+          "tokens": 55861
+        },
+        {
+          "t": 1796639411179,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06256107,
+          "tokens": 57966
+        },
+        {
+          "t": 1796639423401,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0573969,
+          "tokens": 59607
+        },
+        {
+          "t": 1796639439556,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06548916,
+          "tokens": 61859
+        },
+        {
+          "t": 1796639452785,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06036228,
+          "tokens": 63546
+        },
+        {
+          "t": 1796639465177,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05989995,
+          "tokens": 65363
+        },
+        {
+          "t": 1796639476571,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05042565,
+          "tokens": 66543
+        },
+        {
+          "t": 1796639491967,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.29137548,
+          "tokens": 68867
+        },
+        {
+          "t": 1796639505266,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.07369527,
+          "tokens": 70783
+        },
+        {
+          "t": 1796639517300,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06063849,
+          "tokens": 72413
+        },
+        {
+          "t": 1796639556506,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.09056916,
+          "tokens": 75956
+        },
+        {
+          "t": 1796639563226,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05316597,
+          "tokens": 76409
+        },
+        {
+          "t": 1796639601243,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.32380458,
+          "tokens": 76663
+        },
+        {
+          "t": 1796639640593,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.16147659,
+          "tokens": 89083
+        },
+        {
+          "t": 1796639653165,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.13844655,
+          "tokens": 91196
+        },
+        {
+          "t": 1796639682542,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.10041009,
+          "tokens": 94917
+        },
+        {
+          "t": 1796639686572,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.1046067,
+          "tokens": 95326
+        },
+        {
+          "t": 1796639698355,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05734245,
+          "tokens": 96894
+        },
+        {
+          "t": 1796639747394,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.10410411,
+          "tokens": 100731
+        },
+        {
+          "t": 1796639750408,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05953893,
+          "tokens": 100923
+        },
+        {
+          "t": 1796639791016,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.08573136,
+          "tokens": 104084
+        },
+        {
+          "t": 1796639800355,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06469221,
+          "tokens": 104777
+        },
+        {
+          "t": 1796639953177,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04525455,
+          "tokens": 105712
+        },
+        {
+          "t": 1796639959724,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0609312,
+          "tokens": 108207
+        },
+        {
+          "t": 1796639965813,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05305839,
+          "tokens": 109064
+        },
+        {
+          "t": 1796639968707,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04236243,
+          "tokens": 109215
+        },
+        {
+          "t": 1796639971579,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04011051,
+          "tokens": 109590
+        },
+        {
+          "t": 1796639981952,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.07182549,
+          "tokens": 112523
+        },
+        {
+          "t": 1796639989064,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05372598,
+          "tokens": 113059
+        },
+        {
+          "t": 1796640129996,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0906345,
+          "tokens": 113591
+        },
+        {
+          "t": 1796640133605,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04097346,
+          "tokens": 113759
+        },
+        {
+          "t": 1796640146811,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04704546,
+          "tokens": 114248
+        },
+        {
+          "t": 1796640153813,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04475262,
+          "tokens": 114705
+        },
+        {
+          "t": 1796640163237,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04882779,
+          "tokens": 115594
+        },
+        {
+          "t": 1796640171904,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0447216,
+          "tokens": 115840
+        },
+        {
+          "t": 1796640179260,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04315674,
+          "tokens": 116127
+        },
+        {
+          "t": 1796640189167,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04469124,
+          "tokens": 116501
+        },
+        {
+          "t": 1796640468395,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04178988,
+          "tokens": 116526
+        },
+        {
+          "t": 1796640475183,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05066325,
+          "tokens": 117786
+        },
+        {
+          "t": 1796640494016,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.08240859,
+          "tokens": 123101
+        },
+        {
+          "t": 1796640500252,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0568359,
+          "tokens": 124748
+        },
+        {
+          "t": 1796640532495,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04871394,
+          "tokens": 125208
+        },
+        {
+          "t": 1796645422088,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.69090978,
+          "tokens": 126452
+        },
+        {
+          "t": 1796645432216,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.69096258,
+          "tokens": 126688
+        },
+        {
+          "t": 1796645448494,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05905053,
+          "tokens": 127545
+        },
+        {
+          "t": 1796645458850,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06006891,
+          "tokens": 128369
+        },
+        {
+          "t": 1796645469042,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05308413,
+          "tokens": 128782
+        },
+        {
+          "t": 1796645483477,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06160473,
+          "tokens": 128914
+        },
+        {
+          "t": 1796645485865,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06512187,
+          "tokens": 129929
+        },
+        {
+          "t": 1796645490012,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.0526977,
+          "tokens": 130797
+        },
+        {
+          "t": 1796645494620,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.06132522,
+          "tokens": 131350
+        },
+        {
+          "t": 1796645500157,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.04985145,
+          "tokens": 131710
+        },
+        {
+          "t": 1796645518275,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05860371,
+          "tokens": 132561
+        },
+        {
+          "t": 1796645529897,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05581554,
+          "tokens": 133050
+        },
+        {
+          "t": 1796645555048,
+          "model": "claude-sonnet-4-5-20250929",
+          "costUSD": 0.05252181,
+          "tokens": 133430
+        }
+      ],
+      "routedTurnsPct": 0,
+      "skillInvocations": [],
+      "agentInvocations": [],
+      "commandInvocations": [],
+      "sessionSource": "Pure chat"
+    }
+  ]
+}

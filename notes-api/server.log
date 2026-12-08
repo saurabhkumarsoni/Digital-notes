@@ -1,0 +1,224 @@
+npm notice run notes-api@1.0.0 start
+npm notice run node dist/server.js
+(node:51432) [MONGOOSE] Warning: Duplicate schema index on {"timestamp":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:51432) [MONGOOSE] Warning: Duplicate schema index on {"expiresAt":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(node:51432) [MONGOOSE] Warning: Duplicate schema index on {"socketId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+11:41:40 [[32minfo[39m]: MongoDB connected successfully {
+  "service": "notes-api"
+}
+11:41:40 [[32minfo[39m]: Database connected successfully {
+  "service": "notes-api"
+}
+✅ Socket.IO server initialized
+11:41:40 [[32minfo[39m]: 🚀 Server running in development mode on port 5000 {
+  "service": "notes-api"
+}
+11:41:40 [[32minfo[39m]: 📚 API Documentation: http://localhost:5000/api-docs {
+  "service": "notes-api"
+}
+11:41:40 [[32minfo[39m]: 💚 Health check: http://localhost:5000/health {
+  "service": "notes-api"
+}
+11:41:40 [[32minfo[39m]: ⚡ WebSocket server ready for real-time collaboration {
+  "service": "notes-api"
+}
+User demo-admin connected: dz9DbUb8npHRweIiAAAA
+User demo-admin disconnected: dz9DbUb8npHRweIiAAAA
+11:43:15 [[32minfo[39m]: Incoming request {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/api/users/profile",
+  "ip": "::1",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+}
+11:43:15 [[32minfo[39m]: Request completed {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/profile",
+  "status": 200,
+  "duration": "13ms",
+  "ip": "::1"
+}
+User demo-admin connected: LKDIuBPej_gRvFT2AAAB
+11:43:16 [[32minfo[39m]: Incoming request {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/api/notes?page=1&limit=12&sortBy=createdAt&order=desc&view=all",
+  "ip": "::1",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+}
+11:43:16 [[32minfo[39m]: Request completed {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/?page=1&limit=12&sortBy=createdAt&order=desc&view=all",
+  "status": 200,
+  "duration": "15ms",
+  "ip": "::1"
+}
+11:43:28 [[32minfo[39m]: Incoming request {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/api/templates",
+  "ip": "::1",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+}
+Failed to get templates: CastError: Cast to ObjectId failed for value "demo-admin" (type string) at path "createdBy" for model "Template"
+    at SchemaObjectId.cast (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\schema\objectId.js:253:11)
+    at SchemaType.applySetters (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\schemaType.js:1288:12)
+    at SchemaType.castForQuery (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\schemaType.js:1718:17)
+    at cast (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\cast.js:398:32)
+    at Query.cast (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:5079:12)
+    at Query._castConditions (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:2397:10)
+    at model.Query._find (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:2424:8)
+    at model.Query.exec (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:4645:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Promise.all (index 0) {
+  stringValue: '"demo-admin"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'demo-admin',
+  path: 'createdBy',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\bson\lib\bson.cjs:2538:23)
+      at castObjectId (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\cast\objectid.js:25:12)
+      at SchemaObjectId.cast (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\schema\objectId.js:251:12)
+      at SchemaType.applySetters (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\schemaType.js:1288:12)
+      at SchemaType.castForQuery (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\schemaType.js:1718:17)
+      at cast (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\cast.js:398:32)
+      at Query.cast (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:5079:12)
+      at Query._castConditions (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:2397:10)
+      at model.Query._find (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:2424:8)
+      at model.Query.exec (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:4645:80),
+  valueType: 'string'
+}
+11:43:28 [[33mwarn[39m]: Request completed {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/templates",
+  "status": 500,
+  "duration": "23ms",
+  "ip": "::1"
+}
+User demo-admin disconnected: LKDIuBPej_gRvFT2AAAB
+11:45:15 [[32minfo[39m]: Incoming request {
+  "service": "notes-api",
+  "method": "POST",
+  "url": "/api/users/login",
+  "ip": "::1",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+}
+11:45:15 [[32minfo[39m]: Request completed {
+  "service": "notes-api",
+  "method": "POST",
+  "url": "/login",
+  "status": 200,
+  "duration": "175ms",
+  "ip": "::1"
+}
+11:45:15 [[32minfo[39m]: Incoming request {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/api/users/profile",
+  "ip": "::1",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+}
+11:45:15 [[32minfo[39m]: Incoming request {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/api/notes?page=1&limit=12&sortBy=createdAt&order=desc&view=all",
+  "ip": "::1",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+}
+User demo-admin connected: _aUL1kMP1r8FRRqmAAAC
+11:45:15 [[32minfo[39m]: Request completed {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/profile",
+  "status": 304,
+  "duration": "29ms",
+  "ip": "::1"
+}
+11:45:15 [[32minfo[39m]: Request completed {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/?page=1&limit=12&sortBy=createdAt&order=desc&view=all",
+  "status": 200,
+  "duration": "20ms",
+  "ip": "::1"
+}
+11:45:16 [[32minfo[39m]: Incoming request {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/api/templates",
+  "ip": "::1",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+}
+Failed to get templates: CastError: Cast to ObjectId failed for value "demo-admin" (type string) at path "createdBy" for model "Template"
+    at SchemaObjectId.cast (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\schema\objectId.js:253:11)
+    at SchemaType.applySetters (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\schemaType.js:1288:12)
+    at SchemaType.castForQuery (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\schemaType.js:1718:17)
+    at cast (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\cast.js:398:32)
+    at Query.cast (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:5079:12)
+    at Query._castConditions (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:2397:10)
+    at model.Query._find (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:2424:8)
+    at model.Query.exec (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:4645:80)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Promise.all (index 0) {
+  stringValue: '"demo-admin"',
+  messageFormat: undefined,
+  kind: 'ObjectId',
+  value: 'demo-admin',
+  path: 'createdBy',
+  reason: BSONError: input must be a 24 character hex string, 12 byte Uint8Array, or an integer
+      at new ObjectId (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\bson\lib\bson.cjs:2538:23)
+      at castObjectId (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\cast\objectid.js:25:12)
+      at SchemaObjectId.cast (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\schema\objectId.js:251:12)
+      at SchemaType.applySetters (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\schemaType.js:1288:12)
+      at SchemaType.castForQuery (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\schemaType.js:1718:17)
+      at cast (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\cast.js:398:32)
+      at Query.cast (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:5079:12)
+      at Query._castConditions (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:2397:10)
+      at model.Query._find (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:2424:8)
+      at model.Query.exec (D:\Node\Sticky- Notes\Digital-notes\notes-api\node_modules\mongoose\lib\query.js:4645:80),
+  valueType: 'string'
+}
+11:45:16 [[33mwarn[39m]: Request completed {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/templates",
+  "status": 500,
+  "duration": "10ms",
+  "ip": "::1"
+}
+11:45:24 [[32minfo[39m]: Incoming request {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/api/tags",
+  "ip": "::1",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+}
+11:45:24 [[32minfo[39m]: Request completed {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/",
+  "status": 200,
+  "duration": "14ms",
+  "ip": "::1"
+}
+11:45:31 [[32minfo[39m]: Incoming request {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/api/folders",
+  "ip": "::1",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+}
+11:45:31 [[32minfo[39m]: Request completed {
+  "service": "notes-api",
+  "method": "GET",
+  "url": "/",
+  "status": 200,
+  "duration": "13ms",
+  "ip": "::1"
+}
+User demo-admin disconnected: _aUL1kMP1r8FRRqmAAAC

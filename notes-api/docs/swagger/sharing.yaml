@@ -1,0 +1,458 @@
+paths:
+  /api/notes/{id}/share:
+    post:
+      tags:
+        - Sharing
+      summary: Share a note with another user
+      description: Share a note with another user by email, granting them specific permissions
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: Note ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - sharedWithEmail
+                - permission
+              properties:
+                sharedWithEmail:
+                  type: string
+                  format: email
+                  example: colleague@example.com
+                permission:
+                  type: string
+                  enum: [view, comment, edit, admin]
+                  example: edit
+                expiresAt:
+                  type: string
+                  format: date-time
+                  nullable: true
+                  example: "2026-12-31T23:59:59.000Z"
+      responses:
+        201:
+          description: Note shared successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Note shared successfully
+                  data:
+                    $ref: '#/components/schemas/SharedNote'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/notes/{id}/shares:
+    get:
+      tags:
+        - Sharing
+      summary: Get all shares for a note
+      description: Get list of users a note is shared with (owner only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: Note ID
+      responses:
+        200:
+          description: List of shares
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SharedNote'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/notes/shared-with-me:
+    get:
+      tags:
+        - Sharing
+      summary: Get notes shared with me
+      description: Get all notes that have been shared with the current user
+      security:
+        - bearerAuth: []
+      responses:
+        200:
+          description: List of shared notes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  count:
+                    type: integer
+                    example: 5
+                  data:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/Note'
+                        - type: object
+                          properties:
+                            shareInfo:
+                              type: object
+                              properties:
+                                shareId:
+                                  type: string
+                                permission:
+                                  type: string
+                                  enum: [view, comment, edit, admin]
+                                sharedAt:
+                                  type: string
+                                  format: date-time
+                                owner:
+                                  $ref: '#/components/schemas/User'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/shares/{id}:
+    put:
+      tags:
+        - Sharing
+      summary: Update share permissions
+      description: Update permissions for an existing share (owner only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: Share ID
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                permission:
+                  type: string
+                  enum: [view, comment, edit, admin]
+                  example: admin
+                expiresAt:
+                  type: string
+                  format: date-time
+                  nullable: true
+      responses:
+        200:
+          description: Share updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Share updated successfully
+                  data:
+                    $ref: '#/components/schemas/SharedNote'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+
+    delete:
+      tags:
+        - Sharing
+      summary: Revoke a share
+      description: Revoke access to a shared note (owner only)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: Share ID
+      responses:
+        200:
+          description: Share revoked successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Share revoked successfully
+        401:
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/notes/{id}/public-link:
+    post:
+      tags:
+        - Sharing
+      summary: Generate public link
+      description: Generate a public link for anonymous access (optionally password-protected)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: Note ID
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password:
+                  type: string
+                  nullable: true
+                  minLength: 6
+                  maxLength: 50
+                  example: secret123
+      responses:
+        201:
+          description: Public link generated
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Public link generated successfully
+                  data:
+                    type: object
+                    properties:
+                      publicId:
+                        type: string
+                        example: abc123xyz789
+                      publicUrl:
+                        type: string
+                        example: /api/public/abc123xyz789
+        401:
+          $ref: '#/components/responses/Unauthorized'
+
+    delete:
+      tags:
+        - Sharing
+      summary: Remove public access
+      description: Remove public access from a note
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: Note ID
+      responses:
+        200:
+          description: Public access removed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: Public access removed successfully
+        401:
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/public/{publicId}:
+    post:
+      tags:
+        - Sharing
+      summary: Access public note
+      description: Access a publicly shared note (with optional password)
+      parameters:
+        - in: path
+          name: publicId
+          required: true
+          schema:
+            type: string
+          description: Public ID
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password:
+                  type: string
+                  example: secret123
+      responses:
+        200:
+          description: Note accessed successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  data:
+                    $ref: '#/components/schemas/Note'
+        400:
+          $ref: '#/components/responses/BadRequest'
+
+  /api/notes/{id}/activity:
+    get:
+      tags:
+        - Sharing
+      summary: Get note activity log
+      description: Get activity history for a note (view, edit, share events)
+      security:
+        - bearerAuth: []
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+          description: Note ID
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            default: 50
+            maximum: 100
+          description: Maximum number of activities to return
+      responses:
+        200:
+          description: Activity log
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  count:
+                    type: integer
+                    example: 10
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ActivityLog'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+
+components:
+  schemas:
+    SharedNote:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: 507f1f77bcf86cd799439011
+        noteId:
+          type: string
+          example: 507f1f77bcf86cd799439012
+        ownerId:
+          type: string
+          example: 507f1f77bcf86cd799439013
+        sharedWithUserId:
+          oneOf:
+            - type: string
+            - $ref: '#/components/schemas/User'
+        permission:
+          type: string
+          enum: [view, comment, edit, admin]
+          example: edit
+        sharedAt:
+          type: string
+          format: date-time
+        sharedBy:
+          oneOf:
+            - type: string
+            - $ref: '#/components/schemas/User'
+        expiresAt:
+          type: string
+          format: date-time
+          nullable: true
+        revokedAt:
+          type: string
+          format: date-time
+          nullable: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    ActivityLog:
+      type: object
+      properties:
+        _id:
+          type: string
+          example: 507f1f77bcf86cd799439011
+        noteId:
+          type: string
+          example: 507f1f77bcf86cd799439012
+        userId:
+          oneOf:
+            - type: string
+            - $ref: '#/components/schemas/User'
+        action:
+          type: string
+          enum: [viewed, edited, shared, exported, deleted, created, restored, archived, unarchived]
+          example: shared
+        metadata:
+          type: object
+          additionalProperties: true
+        ipAddress:
+          type: string
+          example: 192.168.1.1
+        userAgent:
+          type: string
+          example: Mozilla/5.0
+        timestamp:
+          type: string
+          format: date-time

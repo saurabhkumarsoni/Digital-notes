@@ -22,6 +22,16 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H2v7l9 9 7-7-9-9zM6 8a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
           <span>Tags</span>
         </button>
+        <button type="button" class="toggle-tags-button" (click)="toggleAdvancedSearch()" title="Advanced search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <span>Search</span>
+        </button>
+        <button type="button" class="toggle-tags-button" (click)="openTemplateSelector()" title="Use template">
+          <span>📝 Templates</span>
+        </button>
+        <button type="button" class="toggle-tags-button" *ngIf="selectedNotesForExport.length > 0" (click)="openExportDialog()" title="Export selected notes">
+          <span>📥 Export ({{ selectedNotesForExport.length }})</span>
+        </button>
         <button type="button" class="add-note-button" (click)="openCreate()">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
           <span>New note</span>
@@ -53,6 +63,27 @@
       </label>
     </section>
 
+    <!-- Phase 2: Advanced Search Panel -->
+    <div class="advanced-search-panel" *ngIf="isAdvancedSearchOpen">
+      <h3>Advanced Search</h3>
+      <div class="search-filters">
+        <select [(ngModel)]="searchFilters.category" class="filter-select">
+          <option value="">All Categories</option>
+          <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+        </select>
+        <select [(ngModel)]="searchFilters.priority" class="filter-select">
+          <option value="">All Priorities</option>
+          <option value="Low">Low</option>
+          <option value="Medium">Medium</option>
+          <option value="High">High</option>
+        </select>
+        <input type="date" [(ngModel)]="searchFilters.dateFrom" placeholder="From date" class="filter-input" />
+        <input type="date" [(ngModel)]="searchFilters.dateTo" placeholder="To date" class="filter-input" />
+        <button type="button" class="btn-primary" (click)="performAdvancedSearch()">Search</button>
+        <button type="button" class="btn-secondary" (click)="clearAdvancedSearch()">Clear</button>
+      </div>
+    </div>
+
     <div class="active-filters" *ngIf="getFilterSummary()">
       <span class="filter-summary">{{ getFilterSummary() }}</span>
       <button type="button" class="clear-filters-button" (click)="clearFilters()">Clear filters</button>
@@ -73,7 +104,16 @@
       <div class="notes-grid">
         <article *ngFor="let note of notes; trackBy: trackByNoteId" class="note-card" [style.--note-color]="colorFor(note.color)">
           <header class="card-topline">
-            <span class="category-pill">{{ note.category || 'Personal' }}</span>
+            <div class="topline-left">
+              <input
+                type="checkbox"
+                [checked]="selectedNotesForExport.includes(note._id!)"
+                (change)="toggleNoteSelection(note._id!)"
+                class="note-checkbox"
+                title="Select for export"
+              />
+              <span class="category-pill">{{ note.category || 'Personal' }}</span>
+            </div>
             <div class="card-quick-actions">
               <button type="button" (click)="togglePin(note)" [class.selected]="note.isPinned" [attr.aria-label]="note.isPinned ? 'Unpin ' + note.name : 'Pin ' + note.name" [title]="note.isPinned ? 'Unpin note' : 'Pin note'">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 5 5-4 1-4 4-1 5-2-2-5 5 4-7-2-2 5-1 4-4z"/></svg>
@@ -94,6 +134,12 @@
               <span class="card-date">{{ note.updatedAt || note.createdAt | date:'MMM d' }}</span>
             </div>
             <div class="card-actions">
+              <button type="button" class="icon-action" (click)="openShareModal(note._id!)" title="Share note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+              </button>
+              <button type="button" class="icon-action" (click)="openEncryptionDialog(note._id!)" title="Encrypt/Decrypt note">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a5 5 0 0 1 5 5v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1V7a5 5 0 0 1 5-5zm0 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>
+              </button>
               <button type="button" class="icon-action archive-action" (click)="toggleArchive(note)" [attr.aria-label]="note.isArchived ? 'Restore ' + note.name : 'Archive ' + note.name" [title]="note.isArchived ? 'Restore note' : 'Archive note'">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v4H4zM6 9v11h12V9m-8 4h4"/></svg>
               </button>
@@ -206,4 +252,41 @@
     (versionRestored)="onVersionRestored()"
     (close)="closeVersionHistory()"
   ></app-version-history>
+
+  <!-- Phase 2: Share Modal -->
+  <app-share-modal
+    *ngIf="showShareModal && selectedNoteForAction"
+    [noteId]="selectedNoteForAction"
+    (close)="closeShareModal()"
+  ></app-share-modal>
+
+  <!-- Phase 2: Encryption Dialog -->
+  <app-encryption-dialog
+    *ngIf="showEncryptionDialog && selectedNoteForAction"
+    [noteId]="selectedNoteForAction"
+    [isEncrypted]="isNoteEncrypted"
+    [encryptionHint]="encryptionHint"
+    (close)="closeEncryptionDialog()"
+    (success)="onEncryptionSuccess($event)"
+  ></app-encryption-dialog>
+
+  <!-- Phase 2: Template Selector -->
+  <app-template-selector
+    *ngIf="showTemplateSelector"
+    (close)="closeTemplateSelector()"
+    (noteCreated)="onTemplateNoteCreated($event)"
+  ></app-template-selector>
+
+  <!-- Phase 2: Export Dialog -->
+  <app-export-dialog
+    *ngIf="showExportDialog"
+    [selectedNoteIds]="selectedNotesForExport"
+    (close)="closeExportDialog()"
+  ></app-export-dialog>
+
+  <!-- Phase 2: Collaboration Indicator -->
+  <app-collaboration-indicator
+    *ngIf="editingNoteId"
+    [noteId]="editingNoteId"
+  ></app-collaboration-indicator>
 </main>
