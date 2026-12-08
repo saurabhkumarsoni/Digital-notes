@@ -30,7 +30,6 @@ services:
   - type: web
     name: notes-ui
     env: static
-    region: oregon
     plan: free
     buildCommand: cd notes-ui && npm install && npm run build
     staticPublishPath: notes-ui/dist/notes-ui/browser
@@ -41,9 +40,3 @@ services:
     envVars:
       - key: API_URL
         sync: false
-
-databases:
-  # You can optionally add MongoDB if using Render's database service
-  # Or use MongoDB Atlas free tier
-  - name: notes-db
-    plan: free
