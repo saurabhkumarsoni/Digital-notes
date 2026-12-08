@@ -15,7 +15,7 @@ export interface CreateExportInput {
 }
 
 export class ExportService {
-  private exportDir = path.join(process.cwd(), "exports");
+  private exportDir = path.join(process.cwd(), "uploads", "exports");
 
   constructor() {
     // Ensure export directory exists
