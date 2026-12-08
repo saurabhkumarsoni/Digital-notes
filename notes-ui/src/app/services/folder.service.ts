@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Folder } from '../models/note.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class FolderService {
-  private apiUrl = 'http://localhost:5000/api/folders';
+  private apiUrl = `${environment.apiUrl}/api/folders`;
 
   constructor(private http: HttpClient) {}
 

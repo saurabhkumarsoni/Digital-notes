@@ -5,7 +5,8 @@
     "start": "ng serve",
     "build": "ng build",
     "test": "ng test",
-    "lint": "ng lint"
+    "lint": "ng lint",
+    "build:vercel": "node scripts/set-env.mjs && ng build --configuration production"
   },
   "private": true,
   "dependencies": {

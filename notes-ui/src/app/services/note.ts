@@ -2,12 +2,13 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Note } from '../models/note.model';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class NoteService {
-  private apiUrl = 'http://localhost:5000/api/notes';
+  private apiUrl = `${environment.apiUrl}/api/notes`;
 
   constructor(private http: HttpClient) {}
 

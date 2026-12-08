@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface ExportJob {
   _id: string;
@@ -18,7 +19,7 @@ export interface ExportJob {
   providedIn: 'root',
 })
 export class ExportService {
-  private apiUrl = 'http://localhost:5000/api/exports';
+  private apiUrl = `${environment.apiUrl}/api/exports`;
 
   constructor(private http: HttpClient) {}
 
