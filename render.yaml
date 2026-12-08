@@ -4,7 +4,6 @@ services:
     name: notes-api
     env: node
     region: oregon
-    plan: free
     buildCommand: cd notes-api && npm install && npm run build
     startCommand: cd notes-api && npm start
     envVars:
@@ -30,7 +29,6 @@ services:
   - type: web
     name: notes-ui
     env: static
-    plan: free
     buildCommand: cd notes-ui && npm install && npm run build
     staticPublishPath: notes-ui/dist/notes-ui/browser
     routes:
