@@ -492,10 +492,10 @@ async function seedUsers() {
   const users = [];
 
   for (const userData of sampleUsers) {
-    const hashedPassword = await bcrypt.hash(userData.password, 10);
+    // Don't hash password manually - let the User model's pre-save hook do it
     const user = await User.create({
-      ...userData,
-      password: hashedPassword
+      ...userData
+      // password will be auto-hashed by the model's pre-save hook
     });
     users.push(user);
     console.log(`   ✓ Created user: ${user.email} (${user.role})`);
