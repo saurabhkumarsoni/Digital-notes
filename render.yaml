@@ -1,0 +1,49 @@
+services:
+  # Backend API Service
+  - type: web
+    name: notes-api
+    env: node
+    region: oregon
+    plan: free
+    buildCommand: cd notes-api && npm install && npm run build
+    startCommand: cd notes-api && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: REDIS_HOST
+        sync: false
+      - key: REDIS_PORT
+        value: 6379
+      - key: REDIS_PASSWORD
+        sync: false
+    healthCheckPath: /health
+
+  # Frontend Service
+  - type: web
+    name: notes-ui
+    env: static
+    region: oregon
+    plan: free
+    buildCommand: cd notes-ui && npm install && npm run build
+    staticPublishPath: notes-ui/dist/notes-ui/browser
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: API_URL
+        sync: false
+
+databases:
+  # You can optionally add MongoDB if using Render's database service
+  # Or use MongoDB Atlas free tier
+  - name: notes-db
+    plan: free
