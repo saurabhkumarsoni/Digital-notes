@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface SearchResult {
   _id: string;
@@ -33,7 +34,7 @@ export interface SearchSuggestion {
   providedIn: 'root',
 })
 export class SearchService {
-  private apiUrl = 'http://localhost:5000/api/search';
+  private apiUrl = `${environment.apiUrl}/api/search`;
 
   constructor(private http: HttpClient) {}
 

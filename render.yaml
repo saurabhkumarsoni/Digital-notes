@@ -1,20 +1,21 @@
 services:
-  # Backend API Service
+  # Backend API (Express + Socket.io). The Angular UI is deployed on Vercel.
   - type: web
     name: notes-api
-    env: node
+    runtime: node
     region: oregon
-    buildCommand: cd notes-api && npm install && npm run build
-    startCommand: cd notes-api && npm start
+    rootDir: notes-api
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
-      - key: PORT
-        value: 5000
       - key: MONGO_URI
         sync: false
       - key: JWT_SECRET
         generateValue: true
+      # Comma-separated, e.g. https://your-app.vercel.app,https://yourdomain.com
       - key: CLIENT_ORIGIN
         sync: false
       - key: REDIS_HOST
@@ -22,19 +23,4 @@ services:
       - key: REDIS_PORT
         value: 6379
       - key: REDIS_PASSWORD
-        sync: false
-    healthCheckPath: /health
-
-  # Frontend Service
-  - type: web
-    name: notes-ui
-    env: static
-    buildCommand: cd notes-ui && npm install && npm run build
-    staticPublishPath: notes-ui/dist/notes-ui/browser
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
-    envVars:
-      - key: API_URL
         sync: false
