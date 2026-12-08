@@ -1,9 +1,7 @@
 import { environment } from '../../environments/environment';
 
 export const API_CONFIG = {
-  get baseUrl() {
-    return environment.apiUrl;
-  },
+  baseUrl: environment.apiUrl,
   endpoints: {
     users: '/api/users',
     notes: '/api/notes',
@@ -21,7 +19,5 @@ export const API_CONFIG = {
 };
 
 export function getApiUrl(endpoint: string): string {
-  const baseUrl = API_CONFIG.baseUrl;
-  console.log('[API Config] Using base URL:', baseUrl, 'for endpoint:', endpoint);
-  return `${baseUrl}${endpoint}`;
+  return `${environment.apiUrl}${endpoint}`;
 }
