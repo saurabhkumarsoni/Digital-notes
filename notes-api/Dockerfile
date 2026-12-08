@@ -10,8 +10,8 @@ COPY package*.json ./
 COPY tsconfig.json ./
 
 # Install dependencies
-RUN npm ci --only=production && \
-    npm ci --only=development
+RUN npm pkg delete scripts.prepare && \
+    npm ci
 
 # Copy source code
 COPY . .
@@ -35,7 +35,8 @@ RUN addgroup -g 1001 -S nodejs && \
 COPY package*.json ./
 
 # Install production dependencies only
-RUN npm ci --only=production && \
+RUN npm pkg delete scripts.prepare && \
+    npm ci --omit=dev && \
     npm cache clean --force
 
 # Copy built application from builder
