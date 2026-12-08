@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "scripts": {
     "start": "ng serve",
+    "start:prod": "npx serve dist/notes-ui/browser -s -l ${PORT:-4200}",
     "build": "ng build",
     "test": "ng test",
     "lint": "ng lint"
