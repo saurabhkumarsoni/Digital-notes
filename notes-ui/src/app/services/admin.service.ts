@@ -1,4 +1,4 @@
-import { getApiUrl } from '../config/api.config';
+import { environment } from '../../environments/environment';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 
@@ -33,7 +33,7 @@ export interface AdminNotesPage {
 
 @Injectable({ providedIn: 'root' })
 export class AdminService {
-  private readonly apiUrl = getApiUrl('/api/admin/users');
+  private get apiUrl() { return `${environment.apiUrl}/api/admin/users`; }
 
   constructor(private http: HttpClient) {}
 
@@ -50,12 +50,12 @@ export class AdminService {
       .set('search', search)
       .set('page', page)
       .set('limit', limit);
-    return this.http.get<AdminNotesPage>(getApiUrl('/api/admin/notes'), { params });
+    return this.http.get<AdminNotesPage>(`${environment.apiUrl}/api/admin/notes`, { params });
   }
 
   updateNote(id: string, changes: Pick<AdminNote, 'name' | 'content' | 'category' | 'priority' | 'ownerId'>) {
     const { ownerId, ...noteFields } = changes;
-    return this.http.patch(`http://localhost:5000/api/admin/notes/${id}`, {
+    return this.http.patch(`${environment.apiUrl}/api/admin/notes/${id}`, {
       ...noteFields,
       userId: ownerId,
     });

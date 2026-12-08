@@ -1,4 +1,4 @@
-import { getApiUrl } from '../config/api.config';
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -38,7 +38,7 @@ export interface ActivityLog {
   providedIn: 'root',
 })
 export class SharingService {
-  private apiUrl = 'http://localhost:5000/api';
+  private get apiUrl() { return `${environment.apiUrl}/api`; }
 
   constructor(private http: HttpClient) {}
 

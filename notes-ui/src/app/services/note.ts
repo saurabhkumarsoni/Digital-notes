@@ -1,4 +1,4 @@
-import { getApiUrl } from '../config/api.config';
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Note } from '../models/note.model';
@@ -8,7 +8,7 @@ import { Observable } from 'rxjs';
   providedIn: 'root',
 })
 export class NoteService {
-  private apiUrl = getApiUrl('/api/notes');
+  private get apiUrl() { return `${environment.apiUrl}/api/notes`; }
 
   constructor(private http: HttpClient) {}
 

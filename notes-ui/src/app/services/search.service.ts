@@ -1,4 +1,4 @@
-import { getApiUrl } from '../config/api.config';
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -34,7 +34,7 @@ export interface SearchSuggestion {
   providedIn: 'root',
 })
 export class SearchService {
-  private apiUrl = getApiUrl('/api/search');
+  private get apiUrl() { return `${environment.apiUrl}/api/search`; }
 
   constructor(private http: HttpClient) {}
 

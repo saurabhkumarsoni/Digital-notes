@@ -1,4 +1,4 @@
-import { getApiUrl } from '../config/api.config';
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpEvent } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -8,7 +8,7 @@ import { Attachment } from '../models/note.model';
   providedIn: 'root',
 })
 export class AttachmentService {
-  private apiUrl = 'http://localhost:5000/api';
+  private get apiUrl() { return `${environment.apiUrl}/api`; }
 
   constructor(private http: HttpClient) {}
 

@@ -1,4 +1,4 @@
-import { getApiUrl } from '../config/api.config';
+import { environment } from '../../environments/environment';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
@@ -28,7 +28,7 @@ export interface TemplateVariable {
   providedIn: 'root',
 })
 export class TemplateService {
-  private apiUrl = getApiUrl('/api/templates');
+  private get apiUrl() { return `${environment.apiUrl}/api/templates`; }
 
   constructor(private http: HttpClient) {}
 
@@ -68,7 +68,7 @@ export class TemplateService {
 
   saveNoteAsTemplate(noteId: string, templateData: Partial<Template>): Observable<{ success: boolean; data: Template }> {
     return this.http.post<{ success: boolean; data: Template }>(
-      `http://localhost:5000/api/notes/${noteId}/save-as-template`,
+      `${environment.apiUrl}/api/notes/${noteId}/save-as-template`,
       templateData
     );
   }

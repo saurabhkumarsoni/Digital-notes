@@ -1,4 +1,4 @@
-import { getApiUrl } from '../config/api.config';
+import { environment } from '../../environments/environment';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
@@ -17,8 +17,8 @@ export type ProfileChanges = Pick<UserProfile, 'firstName' | 'lastName' | 'userI
 
 @Injectable({ providedIn: 'root' })
 export class ProfileService {
-  private readonly apiRoot = 'http://localhost:5000';
-  private readonly profileUrl = `${this.apiRoot}/api/users/profile`;
+  private get apiRoot() { return environment.apiUrl; }
+  private get profileUrl() { return `${this.apiRoot}/api/users/profile`; }
   private readonly profileState = new BehaviorSubject<UserProfile | null>(null);
   readonly profile$ = this.profileState.asObservable();
 
