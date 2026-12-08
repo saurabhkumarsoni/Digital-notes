@@ -1,10 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { getApiUrl } from '../config/api.config';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private isBrowser = typeof window !== 'undefined';
-  private baseUrl = 'http://localhost:5000/api/users';
+  private baseUrl = getApiUrl('/api/users');
 
   constructor(private http: HttpClient) {}
 

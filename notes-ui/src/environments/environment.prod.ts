@@ -1,5 +1,14 @@
+// Get API URL from window.ENV (set by server.js) or environment variable
+const getApiUrl = (): string => {
+  if (typeof window !== 'undefined' && (window as any).ENV_API_URL) {
+    return (window as any).ENV_API_URL;
+  }
+  // Fallback - will be replaced during build
+  return 'https://notes-api.onrender.com';
+};
+
 export const environment = {
   production: true,
-  apiUrl: (window as any).env?.API_URL || 'https://notes-api.onrender.com',
-  wsUrl: (window as any).env?.WS_URL || 'wss://notes-api.onrender.com'
+  apiUrl: getApiUrl(),
+  wsUrl: getApiUrl().replace('https://', 'wss://').replace('http://', 'ws://')
 };
