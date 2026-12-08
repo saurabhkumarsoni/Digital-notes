@@ -51,6 +51,9 @@
                   "with": "src/environments/environment.prod.ts"
                 }
               ],
+              "server": false,
+              "ssr": false,
+              "prerender": false,
               "outputMode": "static"
             },
             "development": {
