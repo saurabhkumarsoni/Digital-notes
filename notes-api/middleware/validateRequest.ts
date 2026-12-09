@@ -12,7 +12,13 @@ export function validateRequest(schema: z.ZodType, part: RequestPart = "body"): 
         message,
       }));
 
-      res.status(400).json({ message: issues[0]?.message ?? "Invalid request", errors: issues });
+      res.status(400).json({
+        message: "Please check the submitted values and try again.",
+        status: 400,
+        code: "VALIDATION_ERROR",
+        errors: issues,
+        ...(res.locals.requestId ? { requestId: res.locals.requestId } : {}),
+      });
       return;
     }
 

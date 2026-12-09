@@ -7,6 +7,7 @@ import { env } from "@/config/env";
 import { swaggerDocs } from "@/config/swagger";
 import { setupSecurityMiddleware } from "@/middleware/security";
 import { requestLogger } from "@/middleware/requestLogger";
+import requestId from "@/middleware/requestId";
 import { errorHandler } from "@/middleware/errorHandler";
 import notFound from "@/middleware/notFound";
 import authRoutes from "@/routes/authRoutes";
@@ -26,6 +27,12 @@ import logger from "@/utils/logger";
 
 const app = express();
 
+// Trust proxy - Required for rate limiting behind Render/nginx
+app.set('trust proxy', 1);
+
+// Assign an identifier before any middleware can reject the request.
+app.use(requestId);
+
 // Parse allowed origins
 const allowedOrigins = env.CLIENT_ORIGIN.split(",")
   .map((origin) => origin.trim())
@@ -34,7 +41,14 @@ const allowedOrigins = env.CLIENT_ORIGIN.split(",")
 // CORS configuration (MUST be before Helmet to handle preflight OPTIONS)
 app.use(
   cors({
-    origin: allowedOrigins,
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+        return;
+      }
+      const error = Object.assign(new Error("Origin not allowed"), { status: 403, code: "CORS_ORIGIN_DENIED" });
+      callback(error);
+    },
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
