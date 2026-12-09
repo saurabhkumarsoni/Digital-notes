@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import argon2 from "argon2";
+import mongoose from "mongoose";
 import EncryptedNote, { IEncryptedNote, IEncryptionMetadata } from "../models/encryptedNoteModel";
 import Note from "../models/noteModel";
 import ActivityLog from "../models/activityLogModel";
@@ -12,20 +13,20 @@ const AUTH_TAG_LENGTH = 16; // 128 bits
 
 export interface EncryptNoteInput {
   noteId: string;
-  userId: string;
+  userId: string | mongoose.Types.ObjectId;
   password: string;
   hint?: string | null;
 }
 
 export interface DecryptNoteInput {
   noteId: string;
-  userId: string;
+  userId: string | mongoose.Types.ObjectId;
   password: string;
 }
 
 export interface ChangePasswordInput {
   noteId: string;
-  userId: string;
+  userId: string | mongoose.Types.ObjectId;
   oldPassword: string;
   newPassword: string;
 }
@@ -225,7 +226,7 @@ export class EncryptionService {
   /**
    * Check if note is encrypted
    */
-  async isNoteEncrypted(noteId: string, userId: string): Promise<boolean> {
+  async isNoteEncrypted(noteId: string, userId: string | mongoose.Types.ObjectId): Promise<boolean> {
     const encryptedNote = await EncryptedNote.findOne({ noteId, userId });
     return !!encryptedNote;
   }
@@ -233,7 +234,7 @@ export class EncryptionService {
   /**
    * Get encryption info (without decrypting)
    */
-  async getEncryptionInfo(noteId: string, userId: string): Promise<{
+  async getEncryptionInfo(noteId: string, userId: string | mongoose.Types.ObjectId): Promise<{
     isEncrypted: boolean;
     hint: string | null;
     encryptedAt: Date | null;
@@ -320,7 +321,7 @@ export class EncryptionService {
   /**
    * Permanently decrypt a note (remove encryption)
    */
-  async permanentlyDecrypt(noteId: string, userId: string, password: string): Promise<void> {
+  async permanentlyDecrypt(noteId: string, userId: string | mongoose.Types.ObjectId, password: string): Promise<void> {
     // Decrypt note
     const { title, content } = await this.decryptNote({ noteId, userId, password });
 
@@ -351,7 +352,7 @@ export class EncryptionService {
   /**
    * Get all encrypted notes for a user
    */
-  async getUserEncryptedNotes(userId: string): Promise<any[]> {
+  async getUserEncryptedNotes(userId: string | mongoose.Types.ObjectId): Promise<any[]> {
     const encryptedNotes = await EncryptedNote.find({ userId })
       .populate("noteId", "createdAt updatedAt category color isPinned")
       .sort({ createdAt: -1 });

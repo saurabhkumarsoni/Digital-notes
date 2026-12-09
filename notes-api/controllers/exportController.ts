@@ -9,7 +9,7 @@ import { ZodError } from "zod";
  */
 export const createExport = async (req: Request, res: Response): Promise<void> => {
   try {
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -66,7 +66,7 @@ export const getExportStatus = async (req: Request, res: Response): Promise<void
   try {
     const { jobId: jobIdParam } = req.params;
     const jobId = Array.isArray(jobIdParam) ? jobIdParam[0] : jobIdParam;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -110,7 +110,7 @@ export const getExportStatus = async (req: Request, res: Response): Promise<void
  */
 export const getUserExports = async (req: Request, res: Response): Promise<void> => {
   try {
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -140,7 +140,7 @@ export const downloadExport = async (req: Request, res: Response): Promise<void>
   try {
     const { jobId: jobIdParam } = req.params;
     const jobId = Array.isArray(jobIdParam) ? jobIdParam[0] : jobIdParam;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });

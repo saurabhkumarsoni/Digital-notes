@@ -8,10 +8,10 @@ import ActivityLog from "../models/activityLogModel";
 
 export interface ShareNoteInput {
   noteId: string;
-  ownerId: string;
+  ownerId: string | mongoose.Types.ObjectId;
   sharedWithEmail: string;
   permission: SharePermission;
-  sharedBy: string;
+  sharedBy: string | mongoose.Types.ObjectId;
   expiresAt?: Date | null;
 }
 
@@ -23,7 +23,7 @@ export interface UpdateShareInput {
 
 export interface PublicLinkInput {
   noteId: string;
-  userId: string;
+  userId: string | mongoose.Types.ObjectId;
   password?: string | null;
 }
 
@@ -94,7 +94,7 @@ export class SharingService {
   /**
    * Get all shares for a note
    */
-  async getNoteShares(noteId: string, ownerId: string): Promise<ISharedNote[]> {
+  async getNoteShares(noteId: string, ownerId: string | mongoose.Types.ObjectId): Promise<ISharedNote[]> {
     // Verify ownership
     const note = await Note.findOne({ _id: noteId, userId: ownerId });
     if (!note) {
@@ -115,7 +115,7 @@ export class SharingService {
   /**
    * Get all notes shared with a user
    */
-  async getSharedWithMe(userId: string): Promise<any[]> {
+  async getSharedWithMe(userId: string | mongoose.Types.ObjectId): Promise<any[]> {
     const shares = await SharedNote.find({
       sharedWithUserId: userId,
       revokedAt: null,
@@ -150,7 +150,7 @@ export class SharingService {
   /**
    * Update share permissions
    */
-  async updateShare(input: UpdateShareInput, ownerId: string): Promise<ISharedNote> {
+  async updateShare(input: UpdateShareInput, ownerId: string | mongoose.Types.ObjectId): Promise<ISharedNote> {
     const { shareId, permission, expiresAt } = input;
 
     const share = await SharedNote.findById(shareId);
@@ -191,7 +191,7 @@ export class SharingService {
   /**
    * Revoke a share
    */
-  async revokeShare(shareId: string, ownerId: string): Promise<void> {
+  async revokeShare(shareId: string, ownerId: string | mongoose.Types.ObjectId): Promise<void> {
     const share = await SharedNote.findById(shareId);
     if (!share) {
       throw new Error("Share not found");
@@ -228,7 +228,7 @@ export class SharingService {
    */
   async checkPermission(
     noteId: string,
-    userId: string
+    userId: string | mongoose.Types.ObjectId
   ): Promise<{ hasAccess: boolean; permission: SharePermission | "owner" | null }> {
     // Check if user is the owner
     const note = await Note.findOne({ _id: noteId, userId });
@@ -300,7 +300,7 @@ export class SharingService {
   /**
    * Remove public access from a note
    */
-  async removePublicAccess(noteId: string, userId: string): Promise<void> {
+  async removePublicAccess(noteId: string, userId: string | mongoose.Types.ObjectId): Promise<void> {
     const note = await Note.findOne({ _id: noteId, userId });
     if (!note) {
       throw new Error("Note not found or you don't have permission");
@@ -357,7 +357,7 @@ export class SharingService {
   /**
    * Get activity log for a note
    */
-  async getNoteActivity(noteId: string, userId: string, limit = 50): Promise<any[]> {
+  async getNoteActivity(noteId: string, userId: string | mongoose.Types.ObjectId, limit = 50): Promise<any[]> {
     // Verify user has access to the note
     const permission = await this.checkPermission(noteId, userId);
     if (!permission.hasAccess) {

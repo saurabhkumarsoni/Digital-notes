@@ -15,7 +15,7 @@ export const encryptNote = async (req: Request, res: Response): Promise<void> =>
   try {
     const { id } = req.params;
     const noteId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -72,7 +72,7 @@ export const decryptNote = async (req: Request, res: Response): Promise<void> =>
   try {
     const { id } = req.params;
     const noteId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -124,7 +124,7 @@ export const getEncryptionInfo = async (req: Request, res: Response): Promise<vo
   try {
     const { id } = req.params;
     const noteId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -153,7 +153,7 @@ export const changePassword = async (req: Request, res: Response): Promise<void>
   try {
     const { id } = req.params;
     const noteId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -205,7 +205,7 @@ export const removeEncryption = async (req: Request, res: Response): Promise<voi
   try {
     const { id } = req.params;
     const noteId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -250,7 +250,7 @@ export const removeEncryption = async (req: Request, res: Response): Promise<voi
  */
 export const getEncryptedNotes = async (req: Request, res: Response): Promise<void> => {
   try {
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });

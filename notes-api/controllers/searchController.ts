@@ -9,7 +9,7 @@ import { ZodError } from "zod";
  */
 export const searchNotes = async (req: Request, res: Response): Promise<void> => {
   try {
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -61,7 +61,7 @@ export const searchNotes = async (req: Request, res: Response): Promise<void> =>
  */
 export const getSearchSuggestions = async (req: Request, res: Response): Promise<void> => {
   try {
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });

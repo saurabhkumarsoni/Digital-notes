@@ -27,6 +27,8 @@ export async function getNotes(req: Request, res: Response): Promise<void> {
     sortOrder: query.order === "asc" ? 1 : -1,
     fromDate: query.fromDate,
     toDate: query.toDate,
+    tags: query.tags,
+    folderId: query.folderId,
   });
   res.json(response);
 }

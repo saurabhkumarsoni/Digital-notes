@@ -16,7 +16,7 @@ export const shareNote = async (req: Request, res: Response): Promise<void> => {
   try {
     const { id } = req.params;
     const noteId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -70,7 +70,7 @@ export const getNoteShares = async (req: Request, res: Response): Promise<void> 
   try {
     const { id } = req.params;
     const noteId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -105,7 +105,7 @@ export const getNoteShares = async (req: Request, res: Response): Promise<void> 
  */
 export const getSharedWithMe = async (req: Request, res: Response): Promise<void> => {
   try {
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -135,7 +135,7 @@ export const updateShare = async (req: Request, res: Response): Promise<void> =>
   try {
     const { id } = req.params;
     const shareId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -190,7 +190,7 @@ export const revokeShare = async (req: Request, res: Response): Promise<void> =>
   try {
     const { id } = req.params;
     const shareId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -227,7 +227,7 @@ export const generatePublicLink = async (req: Request, res: Response): Promise<v
   try {
     const { id } = req.params;
     const noteId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -280,7 +280,7 @@ export const removePublicAccess = async (req: Request, res: Response): Promise<v
   try {
     const { id } = req.params;
     const noteId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -358,7 +358,7 @@ export const getNoteActivity = async (req: Request, res: Response): Promise<void
   try {
     const { id } = req.params;
     const noteId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
     const limit = parseInt(req.query.limit as string) || 50;
 
     if (!userId) {

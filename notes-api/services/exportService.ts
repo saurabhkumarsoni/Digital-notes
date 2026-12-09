@@ -3,13 +3,14 @@ import path from "path";
 import puppeteer from "puppeteer";
 const archiver = require("archiver");
 import { marked } from "marked";
+import mongoose from "mongoose";
 import ExportJob, { ExportFormat, IExportJob } from "../models/exportJobModel";
 import Note from "../models/noteModel";
 import exportQueue from "../config/queue";
 import { createWriteStream } from "fs";
 
 export interface CreateExportInput {
-  userId: string;
+  userId: string | mongoose.Types.ObjectId;
   noteIds: string[];
   format: ExportFormat;
 }
@@ -74,7 +75,7 @@ export class ExportService {
   /**
    * Get export job status
    */
-  async getExportJob(jobId: string, userId: string): Promise<IExportJob | null> {
+  async getExportJob(jobId: string, userId: string | mongoose.Types.ObjectId): Promise<IExportJob | null> {
     const job = await ExportJob.findOne({ _id: jobId, userId });
     return job;
   }
@@ -82,7 +83,7 @@ export class ExportService {
   /**
    * Get user's export jobs
    */
-  async getUserExports(userId: string): Promise<IExportJob[]> {
+  async getUserExports(userId: string | mongoose.Types.ObjectId): Promise<IExportJob[]> {
     const jobs = await ExportJob.find({ userId }).sort({ createdAt: -1 }).limit(20);
     return jobs;
   }
@@ -398,7 +399,7 @@ export class ExportService {
   /**
    * Download export file
    */
-  async getExportFile(jobId: string, userId: string): Promise<{ filePath: string; format: string }> {
+  async getExportFile(jobId: string, userId: string | mongoose.Types.ObjectId): Promise<{ filePath: string; format: string }> {
     const job = await ExportJob.findOne({ _id: jobId, userId });
 
     if (!job) {

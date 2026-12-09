@@ -1,9 +1,10 @@
 import Note from "../models/noteModel";
 import { FilterQuery } from "mongoose";
+import mongoose from "mongoose";
 
 export interface SearchQuery {
   query: string;
-  userId: string;
+  userId: string | mongoose.Types.ObjectId;
   category?: string;
   priority?: string;
   tags?: string[];
@@ -115,7 +116,7 @@ export class SearchService {
   /**
    * Search suggestions (autocomplete)
    */
-  async getSearchSuggestions(query: string, userId: string, limit = 5): Promise<string[]> {
+  async getSearchSuggestions(query: string, userId: string | mongoose.Types.ObjectId, limit = 5): Promise<string[]> {
     if (!query || query.trim().length < 2) {
       return [];
     }
@@ -137,7 +138,7 @@ export class SearchService {
   /**
    * Get recent searches (from activity log)
    */
-  async getRecentSearches(userId: string, limit = 10): Promise<string[]> {
+  async getRecentSearches(userId: string | mongoose.Types.ObjectId, limit = 10): Promise<string[]> {
     // This would ideally store in a separate collection
     // For now, returning empty array
     return [];
@@ -146,7 +147,7 @@ export class SearchService {
   /**
    * Search in encrypted notes (title only, as content is encrypted)
    */
-  async searchEncryptedNotes(query: string, userId: string): Promise<any[]> {
+  async searchEncryptedNotes(query: string, userId: string | mongoose.Types.ObjectId): Promise<any[]> {
     // Cannot search encrypted content, only metadata
     const EncryptedNote = (await import("../models/encryptedNoteModel")).default;
 

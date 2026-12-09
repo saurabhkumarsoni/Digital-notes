@@ -9,7 +9,7 @@ import { deleteNoteAttachments } from "@/services/attachmentService";
 
 type EditableNote = Pick<
   INote,
-  "name" | "content" | "contentType" | "category" | "priority" | "color" | "reminderAt" | "isPinned" | "isImportant" | "isArchived" | "isDraft"
+  "name" | "content" | "contentType" | "category" | "priority" | "color" | "reminderAt" | "isPinned" | "isImportant" | "isArchived" | "isDraft" | "folderId"
 >;
 type NewNote = Pick<INote, "name" | "content"> & Partial<EditableNote>;
 export type NotesView = "all" | "pinned" | "important" | "archived";
@@ -32,12 +32,20 @@ export async function createNote(userId: mongoose.Types.ObjectId, body: NewNote)
   const contentType = body.contentType || "plain";
   const processedContent = processContent(body.content, contentType);
 
-  const note = await Note.create({
+  // Convert folderId to ObjectId if it's a string
+  const noteData: any = {
     ...body,
     content: processedContent,
     contentType,
-    userId
-  });
+    userId,
+    isDraft: false  // New notes created via POST are published, not drafts
+  };
+
+  if (noteData.folderId && typeof noteData.folderId === 'string') {
+    noteData.folderId = new mongoose.Types.ObjectId(noteData.folderId);
+  }
+
+  const note = await Note.create(noteData);
   return note;
 }
 
@@ -78,7 +86,16 @@ export async function updateNote(noteId: string, userId: mongoose.Types.ObjectId
     body.content = processContent(body.content, contentType);
   }
 
-  note.set(body);
+  // Convert folderId to ObjectId if it's a string
+  if (body.folderId !== undefined && body.folderId !== null && typeof body.folderId === 'string') {
+    body.folderId = new mongoose.Types.ObjectId(body.folderId) as any;
+  }
+
+  // When manually updating a note (not auto-save), mark as published (not draft)
+  note.set({
+    ...body,
+    isDraft: false
+  });
   await note.save();
   return note;
 }
@@ -111,6 +128,11 @@ export async function autoSaveNote(
       body.content = processContent(body.content, contentType);
     }
 
+    // Convert folderId to ObjectId if it's a string
+    if (body.folderId !== undefined && body.folderId !== null && typeof body.folderId === 'string') {
+      body.folderId = new mongoose.Types.ObjectId(body.folderId) as any;
+    }
+
     note.set({
       ...body,
       isDraft: true,
@@ -123,7 +145,8 @@ export async function autoSaveNote(
     // Create new draft note with minimal requirements
     const processedContent = body.content ? processContent(body.content, contentType) : "Draft content pending...";
 
-    const note = await Note.create({
+    // Convert folderId to ObjectId if it's a string
+    const noteData: any = {
       name: body.name || "Untitled Draft",
       content: processedContent,
       contentType,
@@ -131,7 +154,13 @@ export async function autoSaveNote(
       isDraft: true,
       lastAutoSavedAt: new Date(),
       ...body,
-    });
+    };
+
+    if (noteData.folderId && typeof noteData.folderId === 'string') {
+      noteData.folderId = new mongoose.Types.ObjectId(noteData.folderId);
+    }
+
+    const note = await Note.create(noteData);
 
     return note;
   }

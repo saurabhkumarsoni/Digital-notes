@@ -58,19 +58,38 @@ export const createTemplate = async (req: Request, res: Response): Promise<void>
 export const getTemplates = async (req: Request, res: Response): Promise<void> => {
   try {
     const userId = req.user?._id;
+
     const validatedQuery = getTemplatesQuerySchema.parse(req.query);
 
     // Parse comma-separated tags
     const tags = validatedQuery.tags ? (validatedQuery.tags as string).split(",") : undefined;
 
-    // If not authenticated, only show public templates
-    const isPublic = userId ? validatedQuery.isPublic : true;
+    // Determine which templates to show:
+    // - If not authenticated: only public templates
+    // - If authenticated and explicitly requesting private (isPublic=false): show only user's private templates
+    // - If authenticated and not specifying: show public templates (default behavior)
+    let isPublic: boolean | undefined;
+    let createdByFilter: typeof userId | undefined;
+
+    if (!userId) {
+      // Not logged in - only show public
+      isPublic = true;
+      createdByFilter = undefined;
+    } else if (validatedQuery.isPublic === false) {
+      // Logged in and explicitly requesting private - show only user's private templates
+      isPublic = false;
+      createdByFilter = userId;
+    } else {
+      // Logged in but not explicitly requesting private - show public templates
+      isPublic = true;
+      createdByFilter = undefined;
+    }
 
     const result = await templateService.getTemplates({
       ...validatedQuery,
       tags,
       isPublic,
-      createdBy: validatedQuery.isPublic === false && userId ? userId : undefined,
+      createdBy: createdByFilter,
     });
 
     res.status(200).json({

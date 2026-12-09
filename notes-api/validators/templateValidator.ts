@@ -40,7 +40,7 @@ export const getTemplatesQuerySchema = z.object({
   category: z.enum(TEMPLATE_CATEGORIES).optional(),
   tags: z.string().optional(), // Comma-separated
   search: z.string().max(100).optional(),
-  isPublic: z.string().optional().transform((val) => val === "true"),
+  isPublic: z.string().optional().transform((val) => val === undefined ? undefined : val === "true"),
   page: z.string().optional().transform((val) => parseInt(val || "1")),
   limit: z.string().optional().transform((val) => parseInt(val || "20")),
   sortBy: z.enum(["createdAt", "updatedAt", "name", "usageCount"]).optional(),
