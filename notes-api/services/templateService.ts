@@ -106,10 +106,16 @@ export class TemplateService {
 
     const [templates, total] = await Promise.all([
       Template.find(filter)
-        .populate("createdBy", "firstName lastName email")
+        .populate({
+          path: "createdBy",
+          select: "firstName lastName email",
+          // Gracefully handle invalid ObjectIds from seed data
+          options: { strictPopulate: false }
+        })
         .sort(sortOptions)
         .skip(skip)
-        .limit(limit),
+        .limit(limit)
+        .lean(),
       Template.countDocuments(filter),
     ]);
 
