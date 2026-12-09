@@ -9,7 +9,7 @@ import { deleteNoteAttachments } from "@/services/attachmentService";
 
 type EditableNote = Pick<
   INote,
-  "name" | "content" | "contentType" | "category" | "priority" | "color" | "reminderAt" | "isPinned" | "isImportant" | "isArchived"
+  "name" | "content" | "contentType" | "category" | "priority" | "color" | "reminderAt" | "isPinned" | "isImportant" | "isArchived" | "isDraft"
 >;
 type NewNote = Pick<INote, "name" | "content"> & Partial<EditableNote>;
 export type NotesView = "all" | "pinned" | "important" | "archived";
@@ -159,7 +159,11 @@ async function findNoteForOwner(noteId: string, userId: mongoose.Types.ObjectId)
 }
 
 function buildNotesQuery(options: NoteListOptions): FilterQuery<INote> {
-  const query: FilterQuery<INote> = { userId: options.userId };
+  const query: FilterQuery<INote> = {
+    userId: options.userId,
+    // Exclude drafts from list - drafts are auto-saved versions that shouldn't appear in main list
+    isDraft: { $ne: true }
+  };
 
   if (options.searchTerm) {
     const escapedSearch = options.searchTerm.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

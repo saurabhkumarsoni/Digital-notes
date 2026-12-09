@@ -249,15 +249,33 @@ export class Notes implements OnInit, OnDestroy {
       : this.noteService.addNote(note);
 
     request.subscribe({
-      next: () => {
+      next: (note) => {
         this.isSaving = false;
         this.isEditorOpen = false;
+        const wasEditing = this.editingNoteId !== null;
         this.editingNoteId = null;
         this.lastAutoSaveTime = null;
         this.autoSaveStatus = '';
         setTimeout(() => this.editorReturnFocus?.focus(), 0);
-        this.currentPage = 1;
-        this.getAllNotes();
+
+        // Only refresh if we were editing (update), not creating
+        // For new notes, optimistically add to list without full refresh
+        if (wasEditing) {
+          // Update existing note in the list
+          this.getAllNotes();
+        } else {
+          // New note created - prepend to list to avoid double refresh
+          if (note) {
+            this.notes = [note, ...this.notes];
+            this.totalNotes = (this.totalNotes || 0) + 1;
+            this.cdr.markForCheck();
+          } else {
+            // Fallback to full refresh if response unexpected
+            this.currentPage = 1;
+            this.getAllNotes();
+          }
+        }
+
         Swal.fire({ toast: true, position: 'top-end', title: 'Note saved', icon: 'success', showConfirmButton: false, timer: 1800 });
       },
       error: (error) => {
