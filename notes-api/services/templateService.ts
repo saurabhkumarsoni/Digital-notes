@@ -57,7 +57,7 @@ export class TemplateService {
    * Get templates with filters
    */
   async getTemplates(query: GetTemplatesQuery): Promise<{
-    templates: ITemplate[];
+    templates: any[];
     total: number;
     page: number;
     totalPages: number;
