@@ -63,6 +63,7 @@ export class Notes implements OnInit, OnDestroy {
   isEditorOpen = false;
   searchTerm = '';
   notes: Note[] = [];
+  folders: Folder[] = [];
   noteForm!: FormGroup;
   editingNoteId: string | null = null;
   private searchDebounceHandle?: ReturnType<typeof setTimeout>;
@@ -135,6 +136,7 @@ export class Notes implements OnInit, OnDestroy {
       folderId: [null],
     });
     this.getAllNotes();
+    this.loadFolders();
     this.setupAutoSave();
     this.initializeCollaboration(); // Phase 2: Real-time collaboration
   }
@@ -151,6 +153,18 @@ export class Notes implements OnInit, OnDestroy {
 
   get viewTitle(): string {
     return { all: 'All notes', pinned: 'Pinned notes', important: 'Important notes', archived: 'Archived notes' }[this.activeView];
+  }
+
+  loadFolders(): void {
+    this.folderService.getFolders().subscribe({
+      next: (response) => {
+        this.folders = response.data;
+      },
+      error: () => {
+        // Silently fail - folders are optional
+        this.folders = [];
+      }
+    });
   }
 
   getAllNotes(): void {
@@ -445,6 +459,7 @@ export class Notes implements OnInit, OnDestroy {
   }
 
   onFoldersUpdated(): void {
+    this.loadFolders();
     this.getAllNotes();
   }
 

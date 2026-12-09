@@ -227,6 +227,15 @@
         </label>
 
         <div class="editor-divider"></div>
+        <div class="field-section-title">Organization</div>
+
+        <label class="field-label" for="noteFolder">Folder <span class="optional">Optional</span>
+          <select id="noteFolder" class="editor-input" formControlName="folderId">
+            <option [value]="null">No folder (Root)</option>
+            <option *ngFor="let folder of folders" [value]="folder._id">{{ folder.name }}</option>
+          </select>
+        </label>
+
         <div class="field-section-title">Tags</div>
         <app-tag-manager
           [(selectedTags)]="noteForm.get('tags')!.value"
