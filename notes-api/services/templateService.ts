@@ -104,29 +104,45 @@ export class TemplateService {
 
     const skip = (page - 1) * limit;
 
-    const [templates, total] = await Promise.all([
-      Template.find(filter)
-        .populate({
-          path: "createdBy",
-          select: "firstName lastName email",
-          // Gracefully handle invalid ObjectIds from seed data
-          options: { strictPopulate: false }
-        })
-        .sort(sortOptions)
-        .skip(skip)
-        .limit(limit)
-        .lean(),
-      Template.countDocuments(filter),
-    ]);
+    try {
+      const [templates, total] = await Promise.all([
+        Template.find(filter)
+          .populate({
+            path: "createdBy",
+            select: "firstName lastName email",
+            // Gracefully handle invalid ObjectIds from seed data
+            options: { strictPopulate: false }
+          })
+          .sort(sortOptions)
+          .skip(skip)
+          .limit(limit)
+          .lean(),
+        Template.countDocuments(filter),
+      ]);
 
-    const totalPages = Math.ceil(total / limit);
+      const totalPages = Math.ceil(total / limit);
 
-    return {
-      templates,
-      total,
-      page,
-      totalPages,
-    };
+      return {
+        templates,
+        total,
+        page,
+        totalPages,
+      };
+    } catch (error: any) {
+      // If database has templates with invalid createdBy ObjectIds, return empty result
+      // This can happen from old seed data before proper user model setup
+      if (error.name === 'CastError' && error.path === 'createdBy') {
+        console.warn('Templates have invalid createdBy values - returning empty list. Run cleanup script to fix.');
+        return {
+          templates: [],
+          total: 0,
+          page,
+          totalPages: 0,
+        };
+      }
+      // Re-throw other errors
+      throw error;
+    }
   }
 
   /**
