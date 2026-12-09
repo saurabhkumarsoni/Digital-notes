@@ -11,7 +11,7 @@ export interface CreateTemplateInput {
   tags?: string[];
   variables?: ITemplateVariable[];
   isPublic?: boolean;
-  createdBy: string;
+  createdBy: string | mongoose.Types.ObjectId;
 }
 
 export interface UpdateTemplateInput {
@@ -30,7 +30,7 @@ export interface GetTemplatesQuery {
   tags?: string[];
   search?: string;
   isPublic?: boolean;
-  createdBy?: string;
+  createdBy?: string | mongoose.Types.ObjectId;
   page?: number;
   limit?: number;
   sortBy?: string;
@@ -39,7 +39,7 @@ export interface GetTemplatesQuery {
 
 export interface CreateNoteFromTemplateInput {
   templateId: string;
-  userId: string;
+  userId: string | mongoose.Types.ObjectId;
   variables?: Record<string, string>;
   customName?: string;
 }
@@ -156,7 +156,7 @@ export class TemplateService {
   /**
    * Update template
    */
-  async updateTemplate(templateId: string, userId: string, input: UpdateTemplateInput): Promise<ITemplate> {
+  async updateTemplate(templateId: string, userId: string | mongoose.Types.ObjectId, input: UpdateTemplateInput): Promise<ITemplate> {
     const template = await Template.findById(templateId);
 
     if (!template) {
@@ -177,7 +177,7 @@ export class TemplateService {
   /**
    * Delete template
    */
-  async deleteTemplate(templateId: string, userId: string): Promise<void> {
+  async deleteTemplate(templateId: string, userId: string | mongoose.Types.ObjectId): Promise<void> {
     const template = await Template.findById(templateId);
 
     if (!template) {
@@ -197,7 +197,7 @@ export class TemplateService {
    */
   async saveNoteAsTemplate(
     noteId: string,
-    userId: string,
+    userId: string | mongoose.Types.ObjectId,
     templateData: Partial<CreateTemplateInput>
   ): Promise<ITemplate> {
     // Get the note

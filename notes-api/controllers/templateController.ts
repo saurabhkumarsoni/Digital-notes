@@ -15,7 +15,7 @@ import { ZodError } from "zod";
  */
 export const createTemplate = async (req: Request, res: Response): Promise<void> => {
   try {
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -57,7 +57,7 @@ export const createTemplate = async (req: Request, res: Response): Promise<void>
  */
 export const getTemplates = async (req: Request, res: Response): Promise<void> => {
   try {
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
     const validatedQuery = getTemplatesQuerySchema.parse(req.query);
 
     // Parse comma-separated tags
@@ -160,7 +160,7 @@ export const updateTemplate = async (req: Request, res: Response): Promise<void>
   try {
     const { id } = req.params;
     const templateId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -209,7 +209,7 @@ export const deleteTemplate = async (req: Request, res: Response): Promise<void>
   try {
     const { id } = req.params;
     const templateId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -246,7 +246,7 @@ export const saveNoteAsTemplate = async (req: Request, res: Response): Promise<v
   try {
     const { id } = req.params;
     const noteId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
@@ -295,7 +295,7 @@ export const createNoteFromTemplate = async (req: Request, res: Response): Promi
   try {
     const { id } = req.params;
     const templateId = Array.isArray(id) ? id[0] : id;
-    const userId = req.user?.userId;
+    const userId = req.user?._id;
 
     if (!userId) {
       res.status(401).json({ success: false, message: "Unauthorized" });
